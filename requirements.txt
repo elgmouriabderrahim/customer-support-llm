@@ -1,0 +1,26 @@
+# --- Step 1 : data & preprocessing ---
+datasets
+transformer
+pandas
+numpy
+scikit-learn
+matplotlib
+pyyaml
+tqdm
+pytest
+
+
+# torch
+# peft
+# trl
+# accelerate
+# bitsandbytes
+# evaluate
+# rouge-score
+# sacrebleu
+# bert-score
+
+
+# vllm
+# streamlit
+# openai
