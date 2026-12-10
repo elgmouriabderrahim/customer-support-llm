@@ -1,0 +1,702 @@
+[
+  {
+    "instruction": "I want assistance to swap some items of order {{Order Number}}",
+    "category": "ORDER",
+    "intent": "change_order",
+    "reference": "We appreciate your reaching out for assistance with swapping items in your order with the number {{Order Number}}. Understandably, changes may arise after placing an order, and we're here to help you find a solution. To proceed with the item swap, could you please provide us with the specific details of the items you would like to exchange? Our team will promptly assist you in making the necessary adjustments to ensure your complete satisfaction.",
+    "base_answer": "Hello! I'm here to assist you with swapping items from your order number {{Order Number}}. Could you please provide me with the details of the items you'd like to exchange? Specifically, what items do you wish to swap out, their original prices, and any additional information about why you're requesting this swap? Once I have these details, I'll be able to guide you through the process. Thank you for choosing our store!"
+  },
+  {
+    "instruction": "where could I receive your company newsletter?",
+    "category": "SUBSCRIPTION",
+    "intent": "newsletter_subscription",
+    "reference": "I appreciate your interest in receiving our company newsletter! Our newsletter is typically delivered directly to your email inbox. By subscribing, you'll gain access to the latest updates, exclusive promotions, and valuable insights from our company. If you'd like to subscribe, please provide me with your email address, and I'll ensure that you receive our newsletter promptly. Rest assured, your privacy is of utmost importance to us, and we will handle your data with the highest level of confidentiality.",
+    "base_answer": "I'm sorry, but as an AI language model, I don't have access to specific information about the company's newsletter distribution channels or mailing lists. However, you can typically find newsletters from many companies by visiting their website and looking for options like \"Newsletter,\" \"Subscribe,\" or similar phrases in the footer of their homepage. If you're unsure how to locate this on a particular site, feel free to ask me more questions!"
+  },
+  {
+    "instruction": "need assistance leaving some feedback about your products",
+    "category": "FEEDBACK",
+    "intent": "review",
+    "reference": "We greatly appreciate your intention to leave feedback about our products! Your insights are incredibly important to us as it helps us to continuously improve and deliver products that meet your needs and expectations. I would be more than happy to assist you with the process of leaving feedback. Could you please provide me with more details about the specific product you would like to leave feedback for?",
+    "base_answer": "Hello! Thank you for considering our products. I'd be happy to leave feedback if you could provide me with the necessary details such as which product(s) you're referring to and what aspects of them you would like to comment on. Please let me know how I can assist further."
+  },
+  {
+    "instruction": "i do not know how to send my feedback about a product",
+    "category": "FEEDBACK",
+    "intent": "review",
+    "reference": "Thank you for expressing your interest in providing feedback about our product. We greatly value customer input as it helps us improve our offerings. To send your feedback, you can visit our website and navigate to the \"Contact Us\" or \"Support\" page. Alternatively, you can reach out to our customer support team via phone or email and they will be more than happy to assist you in sending your feedback. Your opinion is important to us, and we look forward to hearing from you.",
+    "base_answer": "I'm sorry to hear that you're having trouble sending your feedback. Could you please provide more details on the issue? Are you using our website's built-in review system or another method of leaving feedback? If you need assistance with either option, I'd be happy to guide you through it."
+  },
+  {
+    "instruction": "i need assistance to track the restitution",
+    "category": "REFUND",
+    "intent": "track_refund",
+    "reference": "I'm conscious of the reality that you're seeking assistance to track the restitution. Rest assured, I'm here to help. To provide you with accurate and up-to-date information, could you please provide me with some details regarding your restitution? Specifically, I would need the {{Order Number}} or any other relevant information that can help us locate your case in our system. Once I have the necessary information, I'll quickly look into it and provide you with the current status. Thank you for your cooperation, and I appreciate your patience.",
+    "base_answer": "I'm sorry to hear that you're having trouble tracking your restitution. Could you please provide me with more details about what kind of restitution you're referring to? Are you looking for information on how to return or exchange items, or is there something else you need help with regarding this process? The more specific you can be, the better I'll be able to assist you."
+  },
+  {
+    "instruction": "I do not know what to do to see the shipment methods",
+    "category": "DELIVERY",
+    "intent": "delivery_options",
+    "reference": "Ah, the excitement of embarking on a quest for knowledge! Allow me to illuminate the path for you. To explore our wide range of shipment methods, you can navigate to our website and look for the \"Shipping Options\" or \"Delivery Methods\" section. There, you'll find a detailed overview of the various shipping methods available to cater to your needs. If you prefer personalized assistance, feel free to reach out to our customer support team, who will be more than delighted to guide you through the process. Together, let's unravel the wonders of our shipment methods and pave the way to a seamless delivery experience!",
+    "base_answer": "Hello! To view your shipping options, please check your order confirmation email or log into your account on our website. If you're still having trouble finding this information, feel free to contact our customer service team at [insert contact number/email] and we'll assist you further."
+  },
+  {
+    "instruction": "create freemium account",
+    "category": "ACCOUNT",
+    "intent": "create_account",
+    "reference": "Thank you for expressing your interest in creating a freemium account with us! We have a simple and straightforward process in place to help you get started. To proceed with the account creation, could you please provide me with your full name, email address, and a preferred username? Once I have these details, I will guide you through the necessary steps, ensuring that you have all the information you need. Rest assured, we take the security and privacy of your data very seriously, and your information will be handled with the utmost care.",
+    "base_answer": "Hello! To create a free (freemium) account on our platform, please follow these steps:\n\n1. Go to the login page of our website.\n2. Click on \"Create Account\" or similar button at the top right corner.\n3. Fill in your personal details such as name, email address, password, etc.\n4. Choose a username that you can remember easily.\n5. Set up your profile by adding any additional information if needed.\n\nOnce you've completed these steps, you will have successfully created a free account. Enjoy using our services! If you need further assistance, feel free to ask."
+  },
+  {
+    "instruction": "I have got to see how long the shipment takes, I need help",
+    "category": "DELIVERY",
+    "intent": "delivery_period",
+    "reference": "We understand your urgency in wanting to track your shipment and determine its estimated delivery time. To provide you with precise information, we kindly request you to provide us with either the {{Tracking Number}} or the {{Order Number}} associated with your purchase. With these details, we'll be able to assist you in locating your shipment and informing you of its expected arrival date. We genuinely appreciate your understanding and patience throughout this process.",
+    "base_answer": "Hello! To provide you with accurate information about your shipping time, could you please confirm which item or items you're interested in? Additionally, if you've provided any tracking numbers, that would be very helpful as well. Once I have this information, I can assist you further with your query."
+  },
+  {
+    "instruction": "could you help me speak to somebody?",
+    "category": "CONTACT",
+    "intent": "contact_human_agent",
+    "reference": "I see what you mean! I'm on the same page that you are seeking assistance to speak to somebody. I am here to help you with that. To better assist you, could you please provide me with more details about the reason you need to speak to someone? This will help me direct you to the right person or department who can address your specific needs. Your satisfaction is our top priority, and we want to ensure that you receive the best possible assistance. Please take a moment to provide the additional information, and we will promptly connect you with someone who can assist you further.",
+    "base_answer": "Of course! I'd be happy to assist you. Could you please provide more details about what assistance you need? For example, do you have any specific questions regarding your order or payment process?"
+  },
+  {
+    "instruction": "I don't knowe how to inform of problems with payments",
+    "category": "PAYMENT",
+    "intent": "payment_issue",
+    "reference": "Grateful you reached out and sharing your concern regarding informing us about problems with payments. I understand that it can be challenging to navigate through such processes, but worry not, I'm here to guide you. To report any issues with your payments, you can visit our website or contact our customer support team. They will provide you with the necessary assistance and help resolve any problems you may be facing. We value your feedback and are committed to ensuring a seamless payment experience for you. Let me know if you need any further assistance!",
+    "base_answer": "If you're experiencing issues with your payment method or transaction on our platform, please follow these steps:\n\n1. **Check Your Account**: Ensure that there are no errors in your account information such as incorrect email address, phone number, or billing details.\n\n2. **Review Transaction History**: Check the history of your transactions to see if any were declined or have been flagged by our system.\n\n3. **Contact Customer Support**: If you've tried checking your account and reviewing your transaction history but still can't resolve the issue, reach out to our customer support team. Provide them with your order number and any error messages you received.\n\n4. **Provide Additional Information**: Be ready to provide additional details about the problem, including dates, amounts involved, and any specific actions taken (like trying different payment methods).\n\n5. **Follow Up**: Keep track of any communications from us regarding your inquiry and be prepared to follow up if necessary.\n\nWe'll do everything we can to assist you in resolving this issue promptly."
+  },
+  {
+    "instruction": "I need to file a customer complaint against your company",
+    "category": "FEEDBACK",
+    "intent": "complaint",
+    "reference": "I'm truly sorry to hear that you've had a negative experience and feel the need to file a customer complaint against our company. Your feedback is incredibly valuable to us, as it allows us to address any issues and make improvements where necessary. To ensure that your complaint is properly documented and addressed, I kindly request you to provide specific details regarding the incident, such as the date, time, location, and any individuals involved. This will help us thoroughly investigate the matter and take appropriate actions. We are committed to resolving your complaint and ensuring your satisfaction. Thank you for bringing this matter to our attention, and we'll do our best to make it right.",
+    "base_answer": "I'm sorry to hear that you're experiencing issues with our service. To assist you in filing a complaint, could you please provide me with the following information:\n\n1. Your full name and contact details (email or phone number).\n2. The date of purchase.\n3. A brief description of what went wrong.\n4. Any relevant receipts or order confirmations.\n\nOnce I have this information, I can guide you through the process of submitting your complaint. Please note that we strive to resolve any complaints as quickly and efficiently as possible."
+  },
+  {
+    "instruction": "problem with adding some articles to order {{Order Number}}",
+    "category": "ORDER",
+    "intent": "change_order",
+    "reference": "We understand that you are facing issues with adding articles to order number #{{Order Number}}. Our team is here to assist you in resolving this problem. Can you please provide more details about the specific articles you are having trouble adding? This information will help us investigate and find a solution for you. Thank you for bringing this to our attention, and we apologize for any inconvenience caused.",
+    "base_answer": "I'm sorry to hear that you're experiencing issues with adding items to your order. Could you please provide more details about the problem? Specifically, what article numbers or product names are causing trouble? This information will help me better understand the issue and assist you in resolving it as quickly as possible."
+  },
+  {
+    "instruction": "want help canceling the corporate newsletter subscription",
+    "category": "SUBSCRIPTION",
+    "intent": "newsletter_subscription",
+    "reference": "I appreciate that you're looking for assistance in canceling your subscription to our corporate newsletter. I apologize for any inconvenience this may cause and I'm here to help you with this process. To proceed with the cancellation, could you please provide me with your email address or any other identifying information associated with your subscription? This will allow us to locate your account and promptly process the cancellation request. Rest assured that your privacy and preferences are of utmost importance to us. If you have any additional questions or if there's anything else I can assist you with, please let me know.",
+    "base_answer": "I'm sorry to hear that you'd like to cancel your corporate newsletter subscription. To proceed with cancelling it, could you please provide me with your order number or any other relevant details? Once I have this information, I can assist you in completing the cancellation process."
+  },
+  {
+    "instruction": "hwat do I have to do to see the early termination charges?",
+    "category": "CANCEL",
+    "intent": "check_cancellation_fee",
+    "reference": "Assuredly! I can help you find the details about the early termination charges. To view the information, you can visit our website and navigate to the \"Terms and Conditions\" or \"FAQs\" section. Within those sections, you should be able to locate the specific details regarding early termination charges. If you have any trouble finding the information, feel free to reach out to our customer support team, and they will be happy to assist you further.",
+    "base_answer": "To view your early termination charges, you should log into your account on our website or app where you made the purchase. Look for a section labeled \"My Account,\" \"Account Settings,\" or similar that allows you to manage your order history and payment details. From there, navigate through your past transactions to find any related charges. If you're still unable to locate this information, please contact our customer service team who can assist you further."
+  },
+  {
+    "instruction": "there are issues setting up a secondary shipping address",
+    "category": "SHIPPING",
+    "intent": "set_up_shipping_address",
+    "reference": "I've decoded that you're experiencing issues while trying to set up a secondary shipping address. I apologize for any inconvenience this may have caused. \n\nTo assist you further, could you please provide more details about the specific problems you're encountering? Are you getting any error messages or facing difficulties navigating through the process? \n\nRest assured that I'm here to help you resolve these issues and ensure that your secondary shipping address is successfully set up. Your satisfaction is our top priority, and we'll work together to find a suitable solution.",
+    "base_answer": "I'm sorry to hear that you're experiencing difficulties setting up a secondary shipping address. Could you please provide more details about the specific issue you're encountering? This will help me better understand your situation and assist you in resolving it efficiently.\n\nHere are some common steps or questions we might need to discuss:\n\n1. Have you tried using the correct information when adding the second billing/ship-to address?\n2. Are there any error messages displayed on the website?\n3. Do you have access to your account settings where this setup is supposed to be done?\n\nOnce I have these details, I can offer further guidance tailored to your specific problem."
+  },
+  {
+    "instruction": "can you help me seeing the ETA of the order {{Order Number}}?",
+    "category": "ORDER",
+    "intent": "track_order",
+    "reference": "I'm happy to help! I'm here to assist you in finding the estimated time of arrival (ETA) for your order with the order number {{Order Number}}. To provide you with the most accurate information, could you please provide me with a few more details, such as your name or email address associated with the order? This will help me locate the order and provide you with the ETA promptly. Thank you for your cooperation!",
+    "base_answer": "I'm sorry, but I don't have access to specific order tracking information or real-time delivery data. To get your order's estimated time of arrival (ETA), you should check your shipping confirmation email from the online store where you placed the order. If you haven't received it yet, please contact their customer service directly using the provided contact information on their website or app. They can provide you with the most accurate ETA based on the details in your order and current shipping conditions."
+  },
+  {
+    "instruction": "cancel order {{Order Number}}",
+    "category": "ORDER",
+    "intent": "cancel_order",
+    "reference": "I've realized that you would like to cancel your order with the order number {{Order Number}}. I apologize for any inconvenience this may have caused. To cancel your order, please follow these steps:\n\n1. Sign in to your account: Access our platform by signing in to your {{Online Company Portal Info}}.\n2. Locate your order: Once signed in, navigate to the '{{Online Order Interaction}}' or '{{Online Order Interaction}}' section.\n3. Find the specific order: Look for the order with the order number {{Order Number}} and click on it.\n4. Initiate cancellation: Within the order details, you should find the option to '{{Online Order Interaction}}'. Please click on it to proceed.\n5. Confirm cancellation: The system may request confirmation or ask for feedback. Please provide the necessary information to complete the cancellation.\n\nIf you encounter any issues or need further assistance, our dedicated customer support team is available during {{Customer Support Hours}}. You can reach us at {{Customer Support Phone Number}} or through the Live Chat feature on our {{Website URL}}. We appreciate your understanding and remain committed to your satisfaction.",
+    "base_answer": "I'm sorry to hear that you need to cancel your order. Could you please provide me with the Order Number so I can assist you in cancelling it? Once I have this information, I'll be able to process the cancellation for you. Thank you for reaching out."
+  },
+  {
+    "instruction": "I do not know what I need to do to talk with a person",
+    "category": "CONTACT",
+    "intent": "contact_human_agent",
+    "reference": "It's great to hear from you! I can see that you're unsure about how to connect with a human representative. Don't worry, I'm here to help guide you through the process. To speak with a person, you can click on the \"Chat Now\" button on our website or call our customer support line at {{Customer Support Phone Number}}. Alternatively, you can also send an email to our support team at {{Customer Support Email}}. We have dedicated agents ready to assist you with any questions or concerns you may have. Please let me know if you need further assistance or have any other inquiries.",
+    "base_answer": "If you're having trouble talking with someone at the online store, it could be due to several reasons such as technical issues on their end or simply that they aren't available right now. Here are some steps you can take:\n\n1. **Check Your Communication Options**: Make sure you have access to all communication options provided by the store (e.g., email, live chat, phone).\n\n2. **Contact Customer Support**: If you haven’t already, try contacting the customer service team directly through one of the available channels.\n\n3. **Wait for Response**: Sometimes, people might respond faster if they see your message. Be patient and wait for a response.\n\n4. **Follow Up**: If no immediate response is received, consider following up after a few hours or days.\n\n5. **Use Social Media**: Some stores also offer social media platforms where you can reach out to them.\n\n6. **Read FAQs**: Check if there are any frequently asked questions about similar issues that might provide guidance.\n\n7."
+  },
+  {
+    "instruction": "filing customer complaint against your company",
+    "category": "FEEDBACK",
+    "intent": "complaint",
+    "reference": "I've taken note that you're looking to file a customer complaint against our company, and I apologize for any negative experience you may have had. Your feedback is important to us, and we take complaints seriously. To initiate the process, we have a dedicated customer support team that specializes in handling complaints. They will guide you through the necessary steps and ensure that your concerns are addressed promptly and effectively. Please provide us with the details of your complaint, such as the nature of the issue, any relevant documentation, or any specific individuals involved. Rest assured that we will thoroughly investigate your complaint and take appropriate action to resolve the matter. We value your feedback and strive to provide the best possible experience for our customers.",
+    "base_answer": "I'm sorry to hear that you're having trouble with our service. Please provide me with the details of your issue so I can assist you further. This will include any specific problems or concerns you have had regarding your order, payment, delivery, or other aspects of your experience with us. Once I have this information, I'll do my best to resolve your complaint in a timely manner. Thank you for reaching out to us."
+  },
+  {
+    "instruction": "I want help checking how long the shipment takes",
+    "category": "DELIVERY",
+    "intent": "delivery_period",
+    "reference": "Of course! We understand your desire to know the estimated time for your shipment to arrive. To provide you with accurate information, could you please provide the {{Tracking Number}} or {{Order Number}} associated with your shipment? This will enable us to give you a precise estimate and keep you updated on the delivery timeline. We appreciate your cooperation in helping us serve you better.",
+    "base_answer": "Hello! To check the estimated delivery time of your order, please visit your My Account page on our website or log in to your account if you have one. There, you should see a section that displays the expected shipping date based on the items in your cart and any available shipping options. This information is usually accurate but can vary slightly depending on current stock levels and shipping carriers' schedules. If you need more specific details, feel free to contact our Customer Service team at [insert contact number/email]. They will be able to provide you with a more detailed estimate."
+  },
+  {
+    "instruction": "correcting info on {{Account Type}} aqccount",
+    "category": "ACCOUNT",
+    "intent": "edit_account",
+    "reference": "It's truly fantastic to see your commitment to ensuring the accuracy of your {{Account Type}} account information!I'm here to guide you through the process and make sure that we correct the necessary info swiftly and seamlessly. To begin, could you please specify the details that need correction? I'm here to assist you every step of the way.",
+    "base_answer": "I'm sorry to hear that you're experiencing issues with your account type information. Could you please provide more details about the problem? Are you receiving any error messages or specific instructions from the system regarding how to correct this issue?\n\nIf you can describe what happened when trying to update your account type, I'll do my best to assist you in resolving it. This could include checking if there's a known bug or if additional steps need to be taken to ensure the change is saved correctly."
+  },
+  {
+    "instruction": "I want to recover the password of my profile",
+    "category": "ACCOUNT",
+    "intent": "recover_password",
+    "reference": "Unquestionably! I'm here to assist you in recovering the password for your profile. Losing access to your account can be frustrating, but worry not! Let's follow a simple yet effective process together:\n\n1. Start by visiting the \"{{Login Page URL}}\" page of our platform.\n2. Look for the \"{{Forgot Password}}\" option and click on it.\n3. You will be prompted to provide the email address associated with your profile. Enter it accurately and proceed.\n4. In a matter of moments, you should receive an email containing detailed instructions on how to reset your password. If you don't see it in your inbox, kindly check your spam or junk folders, just in case it got misplaced.\n5. Follow the step-by-step guide outlined in the email to create a new, secure password for your profile.\n\nRest assured, I'm here for you every step of the way. If you encounter any issues or if the email doesn't arrive promptly, please don't hesitate to reach out. We're committed to ensuring your account recovery process is smooth and hassle-free!\"",
+    "base_answer": "Hello! To reset your password, please follow these steps:\n\n1. Go to the login page on our website.\n2. Click on \"Forgot Password\" or similar option at the top right corner of the page.\n3. Enter your email address associated with your account.\n4. Follow any instructions provided by the system; this might include clicking on a link sent to your email.\n\nIf you still have trouble accessing your account, feel free to contact our customer service team directly using the \"Contact Us\" button on the site. They can assist you further."
+  },
+  {
+    "instruction": "where could I inform of bloody issues with payment?",
+    "category": "PAYMENT",
+    "intent": "payment_issue",
+    "reference": "I'm sorry to hear that you're experiencing bloody issues with your payment. To report this problem, you can reach out to our customer support team via [Customer Support Phone Number] or [Company Website Live Chat]. They will be able to assist you further and provide guidance on how to resolve the payment issue. Rest assured, we are here to support you every step of the way.",
+    "base_answer": "If you're experiencing issues with your payment on our platform, please contact our Customer Support team directly through the \"Contact Us\" link in the footer of our website or by visiting this page: [Insert Contact Page Link]. Our support team is available to assist you during business hours. Please provide as much detail as possible about the issue so we can address it promptly."
+  },
+  {
+    "instruction": "i have to get my invoicxes from {{Person Name}}",
+    "category": "INVOICE",
+    "intent": "get_invoice",
+    "reference": "I hear you loud and clear your situation regarding the need to retrieve your invoices from {{Salutation}} {{Client Last Name}}. Let me assist you with that. Could you please provide me with the specific invoice numbers or any additional details that may help me locate the invoices? Once you provide me with the necessary information, I will promptly retrieve the invoices for you.",
+    "base_answer": "I'm sorry, but I don't see any specific details about who \"{{Person Name}}\" is or what you need to obtain invoices from them. Could you please provide more context? Are you looking for ways to contact this person directly, request their invoice information, or perhaps find out how to send them your order confirmation? The more information you can give me, the better I'll be able to assist you."
+  },
+  {
+    "instruction": "assistance to swap some products of purchase {{Order Number}}",
+    "category": "ORDER",
+    "intent": "change_order",
+    "reference": "I'm glad you contacted us to us for assistance with swapping some products in your purchase with the number {{Order Number}}. We understand that you may have changed your mind or found alternative items that better suit your needs. Rest assured, we're here to help you make the necessary adjustments to ensure your complete satisfaction. To proceed with the product swap, could you please provide us with the specific details of the items you would like to replace and the items you would like to replace them with? This will enable us to process your request accurately and efficiently. We appreciate your cooperation in this matter and look forward to assisting you further.",
+    "base_answer": "Hello! I'm here to assist you with swapping your purchased items from Order Number {{Order Number}}. Please provide me with the details so we can proceed with the exchange:\n\n1. The product(s) you would like to swap.\n2. Your current order number ({{Order Number}}).\n3. Any additional information or notes about why you're requesting the swap.\n\nOnce I have this information, I'll be able to guide you through the process. Thank you for choosing our store!"
+  },
+  {
+    "instruction": "i want help changing to the gold account",
+    "category": "ACCOUNT",
+    "intent": "switch_account",
+    "reference": "Positively! Your decision to upgrade to the {{Account Type}} account demonstrates your desire to unlock even more valuable benefits. Together, we'll make this transition seamless and rewarding:\n\n1. **Getting Started:** Let's begin by logging into your existing account.\n2. **Account Navigation:** Once you're in, navigate to the '{{Settings}}' section or the '{{Profile}}' page.\n3. **Account Upgrade:** Within this space, you should find an option labeled '{{Upgrade Account}}' or '{{Account Change}}'.\n4. **{{Account Type}} Account Selection:** Choose the '{{Account Type}}' option from the list presented.\n5. **Finishing Touches:** Follow the on-screen instructions to complete the process and enjoy the enhanced features of your new {{Account Type}} account.\n\nIf you encounter any difficulties during this process or have any further questions, feel free to reach out. Your upgrade journey is important to us, and we're here to ensure utmost satisfaction. Welcome to the world of {{Account Type}}!",
+    "base_answer": "Hello! To change your account type from Silver to Gold at our online store, please follow these steps:\n\n1. Log in to your account.\n2. Go to the \"My Account\" or \"Profile\" section.\n3. Look for an option labeled \"Account Type Upgrade.\"\n4. Click on it to proceed with the upgrade process.\n\nIf you encounter any issues during this process, feel free to contact our customer service team for assistance. We're here to help make sure everything goes smoothly."
+  },
+  {
+    "instruction": "need assistance getting the invoice #12588",
+    "category": "INVOICE",
+    "intent": "get_invoice",
+    "reference": "Unquestionably! I completely understand your need to access invoice #{{Invoice Number}}. Let me help you with that. Please give me a moment while I retrieve the invoice for you. In the meantime, if you have any other questions or concerns, feel free to let me know. I'm here to assist you.",
+    "base_answer": "I'm sorry to hear that you're having trouble receiving your invoice. Could you please provide me with more details about what you need? Are there any specific issues or questions regarding the invoice number 12588? I'll do my best to assist you in resolving this issue as quickly as possible."
+  },
+  {
+    "instruction": "assistance reporting a registration error",
+    "category": "ACCOUNT",
+    "intent": "registration_problems",
+    "reference": "We appreciate your proactive approach in seeking assistance to report a registration error. Your dedication to notifying us about this issue allows us to investigate and provide a resolution swiftly. To better assist you, could you kindly provide us with more details about the error you encountered during the registration process? Any information you can provide, such as error messages or specific steps you took, would be extremely helpful. We assure you that we are committed to resolving this issue promptly and ensuring a seamless registration experience for all our users. Thank you for bringing this to our attention, and we look forward to assisting you further.",
+    "base_answer": "I'm sorry to hear that you're experiencing issues with your account registration. Could you please provide me with more details about the problem? Specifically, what kind of error message did you receive or what steps have you taken so far?\n\nHere are some common things to check:\n\n1. **Account Name**: Ensure there are no special characters or spaces in your username.\n2. **Email Address**: Double-check if it's correct and not already registered elsewhere.\n3. **Password**: Make sure it meets our password requirements (e.g., at least 8 characters long).\n4. **Verification Code**: If required, ensure you've entered the verification code correctly.\n\nOnce I have this information, I can assist you further in resolving the issue."
+  },
+  {
+    "instruction": "I do not know how to open a {{Account Type}} account for my daughter",
+    "category": "ACCOUNT",
+    "intent": "create_account",
+    "reference": "No worries! I'm here to assist you with opening a {{Account Type}} account for your daughter. We understand that navigating the account opening process can sometimes be confusing, but I assure you that we will make it simple and straightforward. To get started, I will need a few details from you. Could you please provide your daughter's full name, date of birth, and a valid identification document for verification purposes? Once I have this information, I will guide you step-by-step through the process, ensuring that you and your daughter have a smooth and hassle-{{Account Type}} experience. Don't hesitate to ask if you have any questions along the way. We're here to help you every step of the way!",
+    "base_answer": "I'm sorry to hear that you're having trouble opening an account for your daughter. Could you please provide more details about the specific type of account you're trying to set up? This will help me give you the most accurate assistance.\n\nHere are some common types of accounts we might be talking about:\n\n1. **E-commerce Account**: For purchasing products from our website.\n2. **Subscription Service Account**: For signing up for services like streaming or fitness programs.\n3. **Membership Account**: For joining exclusive clubs or communities.\n4. **Financial Services Account**: For banking or investment-related activities.\n\nOnce I have this information, I can guide you through the process step-by-step."
+  },
+  {
+    "instruction": "can i write a review for ur company",
+    "category": "FEEDBACK",
+    "intent": "review",
+    "reference": "Definitely! We welcome and appreciate your willingness to write a review for our company. Your feedback serves as a vital compass for us, guiding our continuous efforts to improve and provide the best possible experience for our customers. Could you please let me know the platform or channel where you would like to leave your review, such as our website, social media, or any other specific platform? This way, I can guide you through the process and ensure that your review reaches the right audience.",
+    "base_answer": "Of course! Writing a positive review is always appreciated by the team at our online store. Please feel free to share your thoughts about our products or services in detail. We value honest feedback from our customers. If you have any specific questions or need assistance while writing your review, don't hesitate to ask."
+  },
+  {
+    "instruction": "can I use the freemium profile?",
+    "category": "ACCOUNT",
+    "intent": "switch_account",
+    "reference": "Indeed! I truly appreciate your interest in exploring our freemium profile. Rest assured, as a user, you do have the option to utilize our freemium offering and unlock its remarkable benefits.\n\nTo get started with the freemium profile, follow these steps:\n\n1. Access Your Account: Begin by logging into our platform.\n2. Profile Management: Once inside, navigate to your '{{Settings}}' or '{{Profile}}' section.\n3. Account Type: Look for the option that allows you to switch or select account types.\n4. Select {{Account Category}}: Choose the '{{Profile Type}}' option from the available account types.\n5. Save Changes: Don't forget to save your selection to apply the changes.\n\nIf you need further assistance or encounter any challenges during the process, please don't hesitate to reach out. We're here to make your transition to freemium as smooth and enjoyable as possible.",
+    "base_answer": "Yes, you can use the Freemium Profile if it meets your needs. This profile is designed to offer basic features without any additional costs. If you have specific requirements that aren't covered by the standard plan, please let me know so we can discuss alternative options or upgrade paths."
+  },
+  {
+    "instruction": "can ya help me speaking with an assistant",
+    "category": "CONTACT",
+    "intent": "contact_human_agent",
+    "reference": "Your reach-out is appreciated! I'm sensing that you would like to speak with an assistant. I'm here to assist you and provide the necessary guidance to connect you with the right person who can help you further. Please bear with me for a moment while I transfer your request to a live agent. They will be able to address your concerns directly and provide you with the assistance you need. Stay with me, and I'll make sure you get connected to the right person.",
+    "base_answer": "Of course! I'd be happy to assist you in speaking with our customer service team. Could you please provide me with your order number or the name of the product/service you're interested in? This will allow me to guide you through the process more effectively."
+  },
+  {
+    "instruction": "i want help setting up a new shipping address",
+    "category": "SHIPPING",
+    "intent": "set_up_shipping_address",
+    "reference": "I can see that you want assistance with setting up a new shipping address. I'm here to guide you through the process. Let's work together to get this done:\n\n1. Start by logging in to your account.\n2. Navigate to the 'Shipping Addresses' or 'My Account' section.\n3. Look for an option to 'Add a New Address' or 'Edit Shipping Addresses'.\n4. Click on that option.\n5. Fill in the necessary details for your new shipping address, such as the recipient's name, address, and contact information.\n6. Double-check the accuracy of the entered information to avoid any delivery issues.\n7. Save or apply the changes.\n\nIf you encounter any difficulties or have any further questions during the process, please don't hesitate to let me know. I'm here to ensure a smooth and successful setup of your new shipping address.",
+    "base_answer": "Sure, I can assist you with that! To set up a new shipping address:\n\n1. Log in to your account on the website.\n2. Go to the \"My Account\" or \"Orders & Account\" section.\n3. Click on \"Edit Profile\" or similar option.\n4. Under the \"Shipping Address\" tab, enter your new shipping address details:\n   - Full name (if different from billing)\n   - Street address\n   - City\n   - State/Province\n   - Postal code\n   - Country\n5. Save your changes.\n\nIf you need further assistance or have any questions along the way, feel free to ask!"
+  },
+  {
+    "instruction": "how to open a standard account?",
+    "category": "ACCOUNT",
+    "intent": "create_account",
+    "reference": "I appreciate your interest in opening a standard account! To get started, you can visit our website and look for the \"Open Account\" button. Click on it, and it will redirect you to the account opening page. Fill in the required personal information, such as your full name, email address, and contact details. You may also need to provide some identification documents, such as a valid ID or passport. Once you've completed the form, review the terms and conditions, and then submit your application. Our team will review your application, and soon you'll receive further instructions via email. If you have any questions or need assistance at any point, please don't hesitate to ask. Happy account opening!",
+    "base_answer": "To open a standard account on our platform, please follow these steps:\n\n1. Go to the \"My Account\" section of our website or app.\n2. Click on the \"Create Account\" button if you're not already logged in.\n3. Fill out the required information such as your name, email address, password, and any other details requested by the system.\n4. Review the terms and conditions before submitting your application.\n5. If everything is correct, click on the \"Submit\" or \"Register\" button.\n\nOnce you've completed these steps, we'll verify your identity and provide access to your new account. Please note that some additional verification may be required depending on your country's regulations."
+  },
+  {
+    "instruction": "i do not know how i could leave some feedback for a product",
+    "category": "FEEDBACK",
+    "intent": "review",
+    "reference": "I'll get right on it! Providing feedback for a product is a meaningful way to share your experience and help us enhance our offerings. Let me walk you through the process step by step. First, you can navigate to our website and log into your account. Then, locate the specific product page you would like to leave feedback for. Look for options like \"Write a Review\" or \"Leave Feedback\" on the product page. Click on the respective button, and a form will appear where you can rate the product, write your comments, and submit your feedback. If you need any additional guidance or have further questions, we're here to assist you. Your feedback is highly appreciated, and we value your input in making our products even better.",
+    "base_answer": "I'm sorry to hear that you're having trouble leaving feedback on the product page. Could you please provide more details about what specifically isn't working? Are there any error messages or prompts you receive when trying to submit your review? This information will help me assist you better in resolving this issue."
+  },
+  {
+    "instruction": "I wold like to talk to customer service, could you help me?",
+    "category": "CONTACT",
+    "intent": "contact_customer_service",
+    "reference": "Happy to hear from you! I truly understand that you would like to speak to our customer service team. I am here to assist you. Our customer service representatives are available during {{Customer Support Hours}}. Please let me know how I can help you further.",
+    "base_answer": "Of course! I'd be happy to assist you with your questions or concerns. What would you like to discuss specifically?"
+  },
+  {
+    "instruction": "I cannot open a profile, can I report bloody signup errors?",
+    "category": "ACCOUNT",
+    "intent": "registration_problems",
+    "reference": "We apologize for any inconvenience you may be experiencing with opening a profile. Your satisfaction and smooth experience are of utmost importance to us. Please go ahead and report the signup errors you encountered, and we will address them promptly. Your feedback is invaluable to us and helps us improve our services for all users. Thank you for bringing this to our attention.",
+    "base_answer": "I'm sorry to hear that you're having trouble opening your profile. If you believe there might be an issue with the signup process or if you've encountered any errors, it would be best to contact our customer service team directly. They can provide more specific guidance on how to resolve these issues. Please let me know if you need assistance in reaching out to them."
+  },
+  {
+    "instruction": "assistance to inform of issues with payments",
+    "category": "PAYMENT",
+    "intent": "payment_issue",
+    "reference": "For sure! I'm here to provide you with the assistance you need to inform us about any issues you're facing with your payments. Your feedback is highly valuable to us, and we want to ensure that we address any concerns you have promptly. Please let me know the specific details of the payment issues you're experiencing so that we can work together towards finding a solution.",
+    "base_answer": "I'm here to assist you with any issues related to your payment process. Could you please provide me with more details about the problem? What specifically is not working or what error message do you see? The more information you can give, the better I'll be able to help resolve your issue."
+  },
+  {
+    "instruction": "I have to shop a few of your product, how could I do it?",
+    "category": "ORDER",
+    "intent": "place_order",
+    "reference": "Thank you for expressing your interest in shopping for a few of our products! We're excited to assist you in making your purchase. To get started, you can browse through our product catalog on our website to find the items you're looking for. Once you've identified the products you want, you can add them to your cart and proceed to the checkout page. At the checkout, you'll be prompted to enter your shipping and billing information, as well as select your preferred payment method. Once the order is confirmed, you'll receive an email with the details of your purchase. If you have any questions or need assistance at any step, our customer support team is available to help you. Happy shopping!",
+    "base_answer": "Certainly! To shop our products, simply visit the website or app where we're located. From there, you can browse through our inventory by category or search for specific items using keywords. Once you find what you're interested in, click on the item to view more details, including pricing and availability.\n\nIf you want to add an item to your cart, just select the quantity you'd like (usually 1 per item) and proceed to checkout. If you need any assistance during this process, feel free to ask, and I'll be happy to guide you further."
+  },
+  {
+    "instruction": "wanna see how soon can i expect the package how to do it",
+    "category": "DELIVERY",
+    "intent": "delivery_period",
+    "reference": "Thank you for getting in touch to us to track the expected arrival time of your package. We completely understand your anticipation and the importance of getting timely information. To assist you in checking the estimated delivery date, please provide us with the {{Tracking Number}} or {{Order Number}} associated with your purchase. Once we have that information, we will be able to provide you with the most accurate details about the expected delivery timeframe. Your patience is greatly appreciated as we work to assist you with your inquiry.",
+    "base_answer": "Hello! To check when your package is expected to arrive, you can follow these steps:\n\n1. Log in to your account on our website or app.\n2. Go to the \"My Orders\" section if you have logged in recently.\n3. Look for any order details that show estimated delivery dates.\n\nIf you're not sure about the specific date of your order, you might also want to contact our customer service team directly via email or phone for more accurate information. They should be able to provide you with a clear estimate based on your shipping address and other factors."
+  },
+  {
+    "instruction": "how to swap some goddamn articles of order {{Order Number}}?",
+    "category": "ORDER",
+    "intent": "change_order",
+    "reference": "We appreciate your inquiry about swapping articles for your order with the number #{{Order Number}}. Our team is here to assist you with making the necessary changes. To proceed with the swap, please provide us with the specific articles you would like to exchange, along with the articles you intend to replace them with. This information will enable us to ensure a seamless exchange process and ensure your utmost satisfaction. We thank you for your patience and cooperation.",
+    "base_answer": "I'm sorry to hear that you're having trouble swapping your order. To assist you better, could you please provide me with the following information:\n1. The exact Order Number associated with the items you want to swap.\n2. Your full name or any other identifying details so we can locate your account.\n\nOnce I have this information, I'll be able to guide you through the process of requesting a product swap directly within our system. Please note that we may need to verify your identity before proceeding with the request."
+  },
+  {
+    "instruction": "I need assistance to correct the delivery address",
+    "category": "SHIPPING",
+    "intent": "change_shipping_address",
+    "reference": "Positively! We are here to help you correct your delivery address. Please provide us with the correct address details, and we will make the necessary changes to ensure your package is delivered to the right location.",
+    "base_answer": "Of course! To assist you in correcting your delivery address, could you please provide me with your order number? This will allow me to locate your specific order record and make the necessary changes directly within our system. Once I have this information, I'll be able to guide you through the process of updating your shipping details. Thank you for choosing our service!"
+  },
+  {
+    "instruction": "where to notify of problems with online payments?",
+    "category": "PAYMENT",
+    "intent": "payment_issue",
+    "reference": "To report any issues or problems you encounter with online payments, you can reach out to our dedicated customer support team. They are available {{Customer Support Hours}} at {{Customer Support Phone Number}} or through the Live Chat on our website at {{Website URL}}. They will assist you in notifying and resolving any difficulties you may be facing with online payments. Your feedback is valuable to us, and we are committed to ensuring a seamless payment experience for all our users.",
+    "base_answer": "If you encounter any issues with your online payment, it's important to contact the customer service team as soon as possible. Typically, this can be done through the following methods:\n\n1. **Online Store Website**: Most e-commerce platforms have a \"Contact Us\" or \"Help\" section where you can submit a ticket or message directly from their website.\n\n2. **Customer Service Email**: If there is a dedicated email address provided by the seller, use that to send a message about your problem.\n\n3. **Phone Support**: Some sellers offer phone support which you can reach via the number listed on their site.\n\n4. **Social Media**: Follow the seller on social media platforms like Facebook, Twitter, Instagram, etc., and post your issue there. Many sellers respond quickly to messages posted publicly.\n\n5. **Live Chat**: If available, using live chat during business hours can provide immediate assistance.\n\nRemember to keep track of all communications regarding your issue and follow up if necessary until your problem is resolved."
+  },
+  {
+    "instruction": "assistance giving an quick look at my invoice from {{Person Name}}",
+    "category": "INVOICE",
+    "intent": "check_invoice",
+    "reference": "I'm on it! I'm here to help you take a quick look at your invoice from {{Salutation}} {{Client Last Name}}. To assist you more efficiently, could you please provide me with the invoice number or any other relevant details you have? With that information, I'll be able to provide you with the necessary assistance to view your invoice and address any queries you may have.",
+    "base_answer": "I'm sorry, but I can't see any specific invoice details or information about \"{{Person Name}}\" without more context. Could you please provide me with the name of the person whose invoice you're referring to? This will allow me to assist you better by looking up their order history and providing relevant information."
+  },
+  {
+    "instruction": "help to see order {{Order Number}} current status",
+    "category": "ORDER",
+    "intent": "track_order",
+    "reference": "Thank you for reaching out! I completely understand that you would like assistance in checking the current status of your order with the order number {{Order Number}}. To provide you with the most accurate information, could you please confirm your account details and the email associated with the order? Once I have this information, I'll be able to assist you further in tracking the status of your order.",
+    "base_answer": "I'm sorry, but I don't have access to specific order numbers or their statuses directly from your account. To check the status of your order, you should log into your account on the website where you placed the order. Once logged in, navigate to the \"My Orders\" section or similar, where you can view the details of each order including its current status. If you need further assistance with logging into your account or navigating through the site, feel free to ask!"
+  },
+  {
+    "instruction": "I do not know what to do to speak to an agent",
+    "category": "CONTACT",
+    "intent": "contact_human_agent",
+    "reference": "We're all ears! I'm tuned into the idea that you're unsure about the process to speak to an agent. Don't worry, I'm here to help guide you through it. To connect you with a human agent, please follow these steps: first, visit our website and navigate to the \"Contact Us\" page. From there, you can find the various contact options available, such as live chat, phone, or email. Choose the option that suits you best and click or dial accordingly. Our dedicated team is eagerly waiting to assist you with your query. If you have any difficulties or need further guidance, please let me know.",
+    "base_answer": "Hello! If you're having trouble speaking to an agent at the online store, there are a few steps you can take:\n\n1. **Check Your Account Information**: Make sure your email address or phone number is correct in your account settings.\n\n2. **Contact Support via Email**: Try reaching out directly through our contact form on the website. Provide as much detail as possible about the issue you're facing.\n\n3. **Use Social Media**: Follow us on social media platforms like Facebook, Twitter, Instagram, etc., where we often have live chat options available during business hours.\n\n4. **Phone Support**: If none of these methods work, you might need to call our customer service line. Check if it's listed under \"Help\" or \"Support\" on the website.\n\n5. **Live Chat**: Some stores offer live chat support which allows you to communicate with a representative while they assist you.\n\nIf you've tried all these methods and still can't reach someone, please provide more details so I"
+  },
+  {
+    "instruction": "I need to enter a different shipping address",
+    "category": "SHIPPING",
+    "intent": "set_up_shipping_address",
+    "reference": "Rest assured, I'm here to assist you in entering a different shipping address. Let's work together through the process to ensure a smooth transition:\n\n1. Begin by logging in to your account.\n2. Once logged in, navigate to the 'Shipping Addresses' or 'Delivery Address' section.\n3. Look for the option to 'Add a New Address' or 'Edit Shipping Addresses'. Select it.\n4. Enter the details of the different shipping address in the provided fields.\n5. Double-check the accuracy of the information you entered.\n6. Save the changes and your new shipping address will be updated in our system.\n\nIf you encounter any obstacles or if the process varies, please provide additional details about the issues you are facing. I am here to help you every step of the way until your different shipping address is successfully entered.",
+    "base_answer": "Hello! I'm here to assist you with your order. To change the shipping address, please follow these steps:\n\n1. Log in to your account.\n2. Go to the \"My Orders\" or \"Order History\" section.\n3. Locate the order that needs to be updated.\n4. Click on the order number or view details of the order.\n5. Scroll down to find the \"Shipping Address\" field.\n6. Enter the new shipping address information as required by our shipping provider.\n\nIf you encounter any issues during this process, feel free to contact us directly at [contact email] or [phone number]. We're here to help ensure your order is processed smoothly. Thank you for choosing our service!"
+  },
+  {
+    "instruction": "I have problems setting a secondary shipping address up",
+    "category": "SHIPPING",
+    "intent": "set_up_shipping_address",
+    "reference": "I've realized you're experiencing difficulties in setting up a secondary shipping address. I apologize for any inconvenience caused. To assist you further, I would need some additional information. Could you please provide more details about the specific problems you're encountering? Are you receiving any error messages? Knowing more about the issues you're facing will enable me to offer you a more targeted solution. Thank you for your patience and cooperation.",
+    "base_answer": "Hello! I'm sorry to hear that you're having trouble setting up your secondary shipping address. Could you please provide more details about the issue? Are there any specific steps or errors you've encountered? This will help me better understand what's going on and assist you in resolving the problem efficiently."
+  },
+  {
+    "instruction": "is it possible to chat with a human agent?",
+    "category": "CONTACT",
+    "intent": "contact_human_agent",
+    "reference": "We're here to help! I take note that you are looking for the possibility of chatting with a human agent. Rest assured, we have dedicated human agents available for you. Let me quickly connect you with one of our knowledgeable representatives who will be able to assist you further through our chat platform. Please stay with me for just a moment. We value and appreciate your patience.",
+    "base_answer": "Yes, we offer the option to chat with a human agent if you need assistance with your order or have any questions about your purchase. Please let me know how I can assist you further!"
+  },
+  {
+    "instruction": "I want help cancelling my corporate newsletter subscription",
+    "category": "SUBSCRIPTION",
+    "intent": "newsletter_subscription",
+    "reference": "I've picked up that you're looking to cancel your subscription to our corporate newsletter. I apologize for any inconvenience this may cause. To assist you with canceling your subscription, I kindly request your name, email address, or any other relevant information associated with your subscription. Once I have the necessary details, I will promptly process your request. We appreciate your past interest in our newsletter, and if there's anything else we can assist you with, please let us know.",
+    "base_answer": "Hello! I'm sorry to hear that you're looking to cancel your corporate newsletter subscription. To proceed with the cancellation, could you please provide me with your order number or any other relevant details? Once I have this information, I can assist you in completing the process of unsubscribing from our newsletters. Thank you for choosing our service."
+  },
+  {
+    "instruction": "acn ya help me to sign up to ur corporate newsletter",
+    "category": "SUBSCRIPTION",
+    "intent": "newsletter_subscription",
+    "reference": "I'm on it! I'd be more than happy to help you sign up for our corporate newsletter. Your interest in staying connected with us is greatly appreciated. To proceed with the subscription, could you please provide me with your email address? Rest assured that we prioritize the privacy and security of your information. Once you've shared your email address, I'll ensure you receive the latest updates, promotions, and valuable content directly to your inbox. Thank you for giving us the opportunity to keep you informed and engaged!",
+    "base_answer": "Hello! I'd be happy to assist you in signing up for our corporate newsletter. Could you please provide me with your email address so we can proceed? Once I have that information, I'll guide you through the process of subscribing. Thank you!"
+  },
+  {
+    "instruction": "I don't know what to do to correct my shipping address",
+    "category": "SHIPPING",
+    "intent": "change_shipping_address",
+    "reference": "No worries! I'm here to help you with correcting your shipping address. To make the necessary changes, you can contact our customer support team and provide them with the correct address details. They will assist you in updating the shipping address for your order. Don't hesitate to reach out to them, as they are available 24/7 to provide you with the best possible assistance.",
+    "base_answer": "Hello! If you're having trouble updating your shipping address on your order, here’s how you can proceed:\n\n1. Log in to your account.\n2. Go to the \"My Orders\" or \"Order History\" section.\n3. Locate the specific order where you need to update your shipping information.\n4. Click on the order details to view all items and their quantities.\n5. Scroll down to find the \"Shipping Address\" field.\n6. Enter your new shipping address details carefully.\n\nIf you still have issues, try checking if there's a button labeled \"Edit Shipping Address\" that appears after entering your current address. This might allow you to make changes directly from the form.\n\nIf none of these steps work, please provide more details about the issue so I can assist further."
+  },
+  {
+    "instruction": "want assistance to solve a payment problem",
+    "category": "PAYMENT",
+    "intent": "payment_issue",
+    "reference": "I'm here to offer my support in resolving the payment problem you're experiencing. Please provide me with more details about the issue you're facing, such as the specific error message or any other relevant information. With your assistance, we can work together to identify the root cause and implement a solution. Your feedback is valuable, and we appreciate your patience as we tackle this payment problem.",
+    "base_answer": "I'm here to help! Could you please provide more details about the issue you're facing with your payment? What specifically went wrong or what steps have you taken so far? The more information you can give me, the better I'll be able to assist you."
+  },
+  {
+    "instruction": "what do i have to do to contact an agent",
+    "category": "CONTACT",
+    "intent": "contact_human_agent",
+    "reference": "Your message means a lot! I'm aligned with the idea that you are seeking guidance on how to contact an agent, and I'm here to assist you. To connect with one of our agents, you can reach out to our customer support team through various channels. You may consider calling our dedicated customer service helpline at {{Customer Support Phone Number}}, visiting our website and accessing the live chat feature, or sending us an email through the contact form on our website. We are available {{Customer Support Hours}} to provide you with the support you need. Let me know if there's anything else I can assist you with along the way!",
+    "base_answer": "To contact an agent at our online store, you can follow these steps:\n\n1. **Visit the Contact Us Page**: Go to our website's \"Contact Us\" or \"Support\" page where you'll find information on how to get in touch.\n\n2. **Select Your Issue Type**: Choose from options like \"Order Inquiry,\" \"Payment Issues,\" \"Refund Request,\" or \"Delivery Status.\"\n\n3. **Provide Necessary Information**: Fill out any required fields such as your order number, payment method details, or delivery address if applicable.\n\n4. **Submit Your Message**: Click the submit button to send your message.\n\n5. **Follow Up**: If you don't receive a response within a reasonable time frame (usually 2-3 business days), consider reaching out again via email or phone.\n\nIf you need further assistance, feel free to ask!"
+  },
+  {
+    "instruction": "i do not know what to do to receive compensations of money",
+    "category": "REFUND",
+    "intent": "get_refund",
+    "reference": "I've observed that you're unsure about the steps to take in order to receive compensations for your money. Don't worry, I'm here to help guide you through the process. First, it's important to gather all relevant information about the issue or incident that qualifies for compensation. This could include receipts, invoices, or any other supporting documents. Next, reach out to the appropriate company or organization to discuss your situation. You can do this by contacting their customer service department through phone, email, or live chat. Clearly explain the reason for your request and provide all necessary details. They will guide you through their specific procedure for requesting compensations. It's important to be patient and understanding throughout the process, as it may take some time to review and evaluate your claim. Remember, I'm here to support you along the way, so if you need any further assistance or have any questions, feel free to ask.",
+    "base_answer": "I'm sorry to hear that you're having trouble receiving compensation for your purchase. Could you please provide more details about the situation? Specifically:\n\n1. What was the original product or service?\n2. When did you make the purchase?\n3. Did you contact the seller directly regarding this issue?\n4. Have you received any communication from them addressing your concerns?\n\nThe more information I have, the better I can assist you in resolving the matter."
+  },
+  {
+    "instruction": "find information about shipping period",
+    "category": "DELIVERY",
+    "intent": "delivery_period",
+    "reference": "We understand your desire to obtain information about the shipping period for your order. To provide you with accurate details, we kindly request your {{Order Number}} or {{Tracking Number}}. Once we have that information, we will be able to provide you with the estimated shipping period. Your satisfaction is our top priority!",
+    "base_answer": "I'm sorry, but I don't have specific information about your order's shipping period as it depends on the retailer you're referring to. Typically, this can vary based on several factors including:\n\n1. **Order Quantity**: The more items in your order, the longer it might take to ship.\n2. **Shipping Method**: Different shipping methods (e.g., standard, expedited) will have different lead times.\n3. **Current Inventory Levels**: If there are delays or shortages of certain products, that could affect shipping time.\n\nTo get accurate information, please check the shipping section of the website where you placed your order or contact their customer service directly. They should be able to provide details tailored to your purchase."
+  },
+  {
+    "instruction": "i do not know how to report an issue wiht a sign-up",
+    "category": "ACCOUNT",
+    "intent": "registration_problems",
+    "reference": "We appreciate you reaching out to us for assistance in reporting an issue with the sign-up process. It's completely understandable to feel unsure about how to go about reporting the problem. Don't worry, we've got you covered! To report the issue, you can simply navigate to our website and locate the \"Contact Us\" or \"Support\" section. There, you'll find different ways to get in touch with our support team, such as through live chat, email, or phone. Please provide them with the necessary details about the sign-up issue you're facing, and our dedicated team will work diligently to resolve it as quickly as possible. Rest assured, your feedback helps us improve our services for you and other users. We genuinely appreciate your proactive approach in bringing this matter to our attention. Is there anything else I can assist you with?",
+    "base_answer": "I'm sorry to hear that you're having trouble reporting an issue with your sign-up process. Could you please provide more details about the specific problem you're encountering? This will help me better understand what's going on and assist you in resolving it as quickly as possible. If there were any error messages or prompts when trying to report the issue, could you share those too?"
+  },
+  {
+    "instruction": "I want help getting a compensation of my money",
+    "category": "REFUND",
+    "intent": "get_refund",
+    "reference": "I understand your desire to receive compensation for your money, and I'm here to assist you in achieving that. To better understand your situation, could you please provide more details about the issue you experienced? This will enable us to assess the situation comprehensively and determine the appropriate course of action. Rest assured, we are committed to resolving your concern and ensuring your satisfaction. Your feedback and cooperation are greatly appreciated as we work together towards a resolution that meets your needs and expectations.",
+    "base_answer": "Hello! I'm here to assist you with your refund request. Could you please provide me with the order number or transaction ID associated with your purchase? Additionally, if there's any specific reason why you're requesting a refund (e.g., product defect, incorrect item received), this information would be helpful as well. Once I have these details, I can guide you through the process of initiating the refund. Thank you for choosing our store!"
+  },
+  {
+    "instruction": "I want help to change the delivery address",
+    "category": "SHIPPING",
+    "intent": "change_shipping_address",
+    "reference": "I'll make it happen! We're here to assist you with changing your delivery address. Please provide us with the new address details, and we'll update it for you right away.",
+    "base_answer": "Sure, I can assist you with changing your delivery address. Could you please provide me with your order number or the name of the product you're ordering? This information will be necessary to process your request. Once I have this information, I'll guide you through the steps to update your shipping details on our platform."
+  },
+  {
+    "instruction": "can I check how long reimbursements usually take?",
+    "category": "REFUND",
+    "intent": "check_refund_policy",
+    "reference": "Certainly! I understand that you're interested in knowing the typical timeframe for reimbursements. While the exact duration can vary depending on several factors, such as the payment method used, the type of product or service, and the specific circumstances, let me provide you with a general idea.\n\nIn most cases, once your refund request is approved, you can expect to receive your reimbursement within 3-5 business days. However, please keep in mind that it may take longer for the funds to appear in your account, especially if you made the payment using a credit card or if there are any bank processing delays.\n\nTo get a more accurate estimate for your specific situation, I recommend reaching out to our dedicated customer support team. They have access to the necessary systems and can provide you with real-time updates on the status of your refund.\n\nIf you have any other questions or concerns, please don't hesitate to let me know. I'm here to assist you every step of the way.",
+    "base_answer": "I'm sorry, but as an AI language model, I don't have access to real-time information about specific companies' reimbursement processes or policies. However, in general, the time it takes for a reimbursement can vary depending on several factors such as the company's internal procedures, the amount of the refund, and whether there were any issues during the transaction.\n\nIf you're unsure about your specific situation, it would be best to contact the customer service department of the company where you made the purchase directly. They should be able to provide you with more accurate information regarding their reimbursement process and expected timeline."
+  },
+  {
+    "instruction": "open platinum cacount for wife",
+    "category": "ACCOUNT",
+    "intent": "create_account",
+    "reference": "I truly appreciate your decision to open a {{Account Category}} account for your wife with us. It's an excellent choice for her to enjoy the benefits and privileges that come with this account. To get started, could you please provide me with her full name and email address? Once I have these details, I will guide you through the process step by step, ensuring a seamless experience. Rest assured, we take the security and privacy of our customers' information very seriously, so you can trust that her data will be protected with the utmost care. If you have any questions or need further assistance, feel free to let me know.",
+    "base_answer": "I'm sorry, but I can't assist with that."
+  },
+  {
+    "instruction": "i exepct a restitution of {{Currency Symbol}}{{Refund Amount}}",
+    "category": "REFUND",
+    "intent": "track_refund",
+    "reference": "Thank you for notifying us about your expectation for a restitution of {{Currency Symbol}}{{Refund Amount}}. We understand the importance of this reimbursement to you, and we want to ensure its prompt resolution. Allow me to investigate the current status of your restitution and provide you with the most up-to-date information. While I look into this, may I ask if you have submitted any supporting documents or if there is any additional information I should consider? Your cooperation is greatly appreciated as we work together towards a satisfactory resolution.",
+    "base_answer": "I'm sorry to hear that you're experiencing issues with your order. Could you please provide me with the details of your refund request? Specifically, I need to know which product or service was refunded, the original amount charged, and any other relevant information such as the date of purchase and the reason for the dispute.\n\nOnce I have this information, I can assist in processing your request for a full refund or credit towards another purchase. Please share all necessary details so we can resolve this issue promptly."
+  },
+  {
+    "instruction": "I am unhappy with your work, how to make a customer claim?",
+    "category": "FEEDBACK",
+    "intent": "complaint",
+    "reference": "I'm genuinely sorry to hear that you're unhappy with our work. Your feedback is essential to us, and I'd like to help you with making a customer claim. To initiate the process, please provide me with some specific details regarding the issue you experienced. This will assist me in understanding the situation better and guiding you through the appropriate steps to file a claim. Our aim is not only to address your concerns but also to ensure your satisfaction. How can I assist you further?",
+    "base_answer": "If you're unhappy with the work done by our team, we recommend reaching out directly through our contact form or via email at [insert contact information]. In your message, please provide details about what went wrong, why it's not satisfactory, and any specific issues that need attention. We'll review your feedback promptly and take appropriate action based on the nature of the complaint.\n\nAdditionally, if you prefer to speak with someone in person, you can call us at [phone number] during business hours. Our representatives will be happy to assist you further. Please note that while we strive to resolve issues quickly, there may be limitations to our ability to change previous services or products once they have been completed."
+  },
+  {
+    "instruction": "need assistance to see if there is anything new on my rebate",
+    "category": "REFUND",
+    "intent": "track_refund",
+    "reference": "I get that you're seeking assistance to check for any updates on your rebate. Your eagerness to stay informed is commendable, and we share your goal of keeping you in the loop. Let me quickly retrieve the latest information regarding your rebate and provide you with an update. While I do that, may I ask if you would like me to also check if there are any additional details or documents required to process your rebate effectively? Rest assured, I'm committed to ensuring your utmost satisfaction and resolving any concerns you may have along the way.",
+    "base_answer": "Hello! To check if you have any new rebates available, please follow these steps:\n\n1. Log in to your account.\n2. Go to the \"My Account\" or \"Profile\" section.\n3. Look for a tab labeled \"Rebates,\" \"Offers,\" or something similar that will allow you to view current promotions.\n\nIf you're still having trouble finding this information, feel free to contact our customer service team at [insert contact number/email] and we can assist further."
+  },
+  {
+    "instruction": "my experience with you was terrible, help me lodging a claim",
+    "category": "FEEDBACK",
+    "intent": "complaint",
+    "reference": "I'm truly sorry to hear that your experience with us was terrible. I understand how important it is for you to express your concerns and lodge a claim. We value your feedback and take this matter seriously. To help you with lodging a claim, could you please provide me with more details about your experience and the specific nature of your claim? This information will enable me to guide you through the process effectively and ensure that your claim is addressed promptly and fairly.",
+    "base_answer": "I'm sorry to hear that your experience wasn't satisfactory. To lodge a complaint or claim, please provide the following information:\n\n1. Your order number (if available)\n2. The specific issue you encountered\n3. Any relevant details from your communication with our customer service team\n\nOnce I have this information, I can assist you in filing a formal complaint or claim process if necessary. Please note that we strive to resolve issues promptly and fairly, so it's important to follow up on any complaints or claims made directly through our channels."
+  },
+  {
+    "instruction": "adsistance earning several of your product",
+    "category": "ORDER",
+    "intent": "place_order",
+    "reference": "Thank you for your interest in earning several of our products! I'm here to assist you in finding the best way to achieve your goal. To get started, could you please provide me with more details about the specific products you are interested in? Once I have that information, I'll be able to guide you on the most suitable options available for earning those products. Let's work together to make your earning experience rewarding and successful!",
+    "base_answer": "I'm sorry, but I can't assist with that. If you have any questions about our products or services, feel free to ask!"
+  },
+  {
+    "instruction": "I want help to see what payment options you accept",
+    "category": "PAYMENT",
+    "intent": "check_payment_methods",
+    "reference": "Thank you for reaching out! I'm here to assist you in exploring our available payment options. We offer a variety of convenient and secure methods to ensure a seamless checkout experience. Here are some of the payment options we accept:\n\n- Credit/Debit Card: We accept major credit and debit cards such as Visa, Mastercard, and American Express.\n- PayPal: A widely recognized and trusted online payment platform.\n- Bank Transfer: You can make a direct payment from your bank account.\n- Apple Pay: An easy and secure way to make payments using your Apple device.\n- Google Pay: A quick and convenient payment method for Android users.\n\nThese are just a few examples, and there may be additional options available depending on your location. If you have any specific questions or need assistance with any of these payment methods, please let me know.",
+    "base_answer": "Hello! We accept various payment methods including credit/debit cards (Visa, Mastercard), PayPal, Apple Pay, Google Pay, and bank transfers. If you have any questions or need further assistance, feel free to ask."
+  },
+  {
+    "instruction": "how do I edit order {{Order Number}}?",
+    "category": "ORDER",
+    "intent": "change_order",
+    "reference": "I completely understand your need to edit order number {{Order Number}}. We want to ensure that your order is exactly how you want it. To assist you with editing your order, please follow these steps:\n\n1. Login to your account on our website or app.\n2. Go to the \"My Orders\" section.\n3. Locate and select order number {{Order Number}}.\n4. Look for the option to edit the order details.\n5. Make the necessary changes to the items or quantities.\n6. Review your changes to ensure they are accurate.\n7. Save the updated order information.\n\nIf you encounter any difficulties or need further assistance, please don't hesitate to reach out to our customer support team. We're here to help you every step of the way.",
+    "base_answer": "To edit your order number on our platform, please follow these steps:\n\n1. Log in to your account.\n2. Go to the \"My Orders\" section.\n3. Locate the specific order you want to edit by clicking on its number or date.\n4. Click on the \"Edit Order\" button that appears next to the order details.\n\nIf you need further assistance, feel free to ask!"
+  },
+  {
+    "instruction": "how to cancel the subscriptipn to ur company newsletter",
+    "category": "SUBSCRIPTION",
+    "intent": "newsletter_subscription",
+    "reference": "I'll take care of it! I understand that you may want to unsubscribe from our company newsletter. To cancel your subscription, you can simply click on the \"unsubscribe\" link provided at the bottom of any newsletter email you receive from us. Alternatively, you can also reach out to our customer support team, and they will be more than happy to assist you with the cancellation process. We want to ensure that you have full control over the content you receive, and we respect your decision to unsubscribe. Let me know if there's anything else I can assist you with.",
+    "base_answer": "To cancel your subscription to our company newsletter, please follow these steps:\n\n1. Log in to your account on our website or app.\n2. Navigate to the \"My Account\" section.\n3. Look for an option labeled \"Newsletter Subscription\" or similar.\n4. Click on that link to access your current subscriptions.\n5. Locate your specific newsletter subscription (e.g., \"Company Newsletter\").\n6. Find the option to unsubscribe from this particular email list.\n\nIf you're unable to find these options, contact our customer service team directly via the \"Contact Us\" page on our site. They can assist you further if needed."
+  },
+  {
+    "instruction": "I have to check at what time I can reach customer support",
+    "category": "CONTACT",
+    "intent": "contact_customer_service",
+    "reference": "Thank you for reaching out! I completely understand that you need to check the operating hours during which you can reach our customer support team. Our team is available to assist you from {{Customer Support Hours}}. Is there anything else I can help you with?",
+    "base_answer": "Hello! You can typically reach our customer support team via email or phone during standard business hours. For emails, we're usually available Monday through Friday from 9 AM to 5 PM your local time. If you need assistance over the phone, please call us at [insert contact number here]. We aim to respond promptly to all inquiries. Is there anything else you'd like to know?"
+  },
+  {
+    "instruction": "I would like to see the termination fee",
+    "category": "CANCEL",
+    "intent": "check_cancellation_fee",
+    "reference": "Sure, we can provide you with the details of the termination fee. To assist you better, please provide us with your account number or contact our customer service team for personalized assistance.",
+    "base_answer": "Hello! I'm sorry, but as an AI language model, I don't have access to specific information about your order or any fees associated with it. Typically, termination fees can vary depending on the terms of service agreement you signed when placing your order. To get more accurate information, please check the details provided in your confirmation email or contact our customer support team directly. They should be able to assist you further regarding any charges related to your purchase."
+  },
+  {
+    "instruction": "edit details on premium account",
+    "category": "ACCOUNT",
+    "intent": "edit_account",
+    "reference": "How fascinating it is to witness your desire to edit the details on your premium account!I am thrilled to guide you through this process and ensure a seamless experience. To start, could you please provide me with the specific details you would like to edit? Rest assured, I am here to assist you every step of the way.",
+    "base_answer": "I'm sorry, but I don't see any specific details you'd like to edit regarding your premium account. Could you please provide more information about what aspects of the premium account you would like to change or update? This could include things like payment methods, delivery preferences, or any other settings related to your account. Once I have this information, I'll be able to assist you better in making the necessary changes."
+  },
+  {
+    "instruction": "updating data on premium account",
+    "category": "ACCOUNT",
+    "intent": "edit_account",
+    "reference": "It's wonderful to see your dedication towards keeping your premium account up to date with accurate information. We understand the importance of this task and are here to guide you. To update the data on your premium account, you can log in to our secure {{Online Company Portal Info}} or reach out to our dedicated customer support team who can assist you in making the necessary changes. Could you please let us know which specific data you would like to update? We're here to help you every step of the way.",
+    "base_answer": "Hello! I'm here to assist you with updating your premium account information. Could you please provide me with the details of the changes you'd like to make? This includes any new or updated personal information such as name, address, phone number, email, or payment method. Additionally, if there's anything specific about your account that needs to be changed (like billing addresses), let me know so we can proceed accordingly."
+  },
+  {
+    "instruction": "where can I give a quick look at invoice #37777?",
+    "category": "INVOICE",
+    "intent": "check_invoice",
+    "reference": "I'm happy to help! I understand that you're looking for a way to quickly view invoice #{{Invoice Number}}. To assist you with this, you can access your invoice in the \"My Account\" section on our website. Simply log in to your account and navigate to the \"Invoices\" or \"Billing\" tab. There you will find a list of all your invoices, including invoice #{{Invoice Number}}. If you encounter any difficulties or need further guidance, feel free to reach out to our customer support team, who will be more than happy to assist you. We are committed to ensuring your satisfaction and providing you with a seamless experience.",
+    "base_answer": "To quickly check the details of Invoice #37777, you should log into your account on our website or app where you placed this order. Once logged in, navigate to the \"My Orders\" section, which is typically found under the \"Account\" or \"Profile\" menu. From there, select Invoice #37777 to view its full details including items purchased, total amount, payment status, and any other relevant information. If you're unable to find it easily, try checking the \"Order History\" tab as well."
+  },
+  {
+    "instruction": "canuhelp me to get the bills from {{Person Name}}",
+    "category": "INVOICE",
+    "intent": "get_invoice",
+    "reference": "I'm fully aware of your need to access the bills from {{Salutation}} {{Client Last Name}}. Let me assist you with retrieving them. Could you please provide me with the client's account number or any additional information that might help me locate the bills more accurately?",
+    "base_answer": "I'm sorry, but I don't have access to personal information such as names or billing details unless it's provided by you directly. If you need assistance in getting your bills, please provide me with the necessary information so that I can assist you accordingly."
+  },
+  {
+    "instruction": "I do not know how I can list the accepted payment modalitiws",
+    "category": "PAYMENT",
+    "intent": "check_payment_methods",
+    "reference": "No problem, I'm here to help! To see the list of accepted payment modalities, you can visit our website's payment information page. It should provide you with all the necessary details about the payment methods we accept. Additionally, you can also reach out to our customer support team who will be more than happy to assist you with any questions or concerns you may have regarding our payment options. Just let them know you need help with viewing the accepted payment modalities, and they will guide you through the process. We want to ensure that you have all the information you need to make a secure and convenient payment.",
+    "base_answer": "To list the accepted payment methods on your website, you should follow these steps:\n\n1. Log in to your admin panel.\n2. Navigate to the \"Settings\" or \"Payment Methods\" section.\n3. Look for options like \"Payment Gateway Settings,\" \"Payment Options,\" or similar terms.\n4. Here, you'll find details about the payment methods that are currently supported by your platform.\n\nIf you're unsure where to look, check the documentation provided by your e-commerce platform (like Shopify, WooCommerce, etc.) as they usually have detailed guides specific to their systems."
+  },
+  {
+    "instruction": "how do I inform of an issue with a signup?",
+    "category": "ACCOUNT",
+    "intent": "registration_problems",
+    "reference": "We appreciate your inquiry on how to inform us about any issues you're encountering during the signup process. Rest assured, we're here to assist you. To report a signup issue, you can reach out to our customer support team via email at support@example.com or by calling our helpline at {{Customer Support Phone Number}}. Alternatively, you can also submit a support ticket through our website. Simply go to example.com/support, fill in the necessary details, and provide a description of the issue you're facing. Our dedicated team will promptly look into your concern and provide you with the necessary guidance or resolution. Remember, your feedback is highly valued and plays a crucial role in the continuous improvement of our signup process. We appreciate your active involvement in helping us refine our services. How else may I assist you today?",
+    "base_answer": "If you're experiencing issues with your account signup at our online store, please follow these steps to resolve the problem:\n\n1. **Contact Customer Support**: Reach out to our customer service team by clicking on \"Help\" or \"Contact Us\" in the footer of our website. Provide them with as much detail as possible about the issue you're facing.\n\n2. **Describe Your Issue Clearly**: Be specific when explaining what went wrong during the signup process. Include any error messages you received, if applicable.\n\n3. **Provide Account Information**: Share relevant information such as your username, email address, and any other details that might be useful for troubleshooting.\n\n4. **Follow Up**: After submitting your request, check back regularly for updates from our support team. They will provide guidance based on their review of your case.\n\n5. **Use Our Feedback Form**: If you prefer, you can use our feedback form available on our site to report the issue directly.\n\nRemember, we value your feedback and aim to assist"
+  },
+  {
+    "instruction": "i do not have a standard account assistance registering",
+    "category": "ACCOUNT",
+    "intent": "create_account",
+    "reference": "I'll do my best! I'm here to assist you with registering for a {{Account Type}} account. To get started, could you please provide me with your full name, email address, and a preferred username? With this information, I'll guide you through the registration process step by step, ensuring you have a seamless experience. Rest assured that we prioritize your security and privacy, so any information you share with us will be handled with utmost care. Let's begin this exciting journey together!",
+    "base_answer": "I'm sorry to hear that you don't have a standard account. To assist you further, could you please provide more details about what kind of account registration you're looking for? Are you trying to create one for the first time or perhaps update your existing information? The more specific you can be, the better I'll be able to help you."
+  },
+  {
+    "instruction": "changing to {{Account Category}} account",
+    "category": "ACCOUNT",
+    "intent": "switch_account",
+    "reference": "I appreciate your interest in transitioning to our {{Account Category}} account! Let's make this change a breeze:\n\n1. Access Your Account: Start by logging into our platform.\n2. Account Settings: Once inside, navigate to your account settings or profile page.\n3. Switch Account Type: Look for the option labeled \"Switch Account Type\" or \"Upgrade/Downgrade Account.\"\n4. Select {{Account Category}}: Choose the {{Account Category}} account option from the available choices.\n5. Confirm the Change: Follow the on-screen prompts to confirm and save the changes.\n\nIf you have any difficulties or further questions during the process, please feel free to ask. We're here to assist you and ensure a seamless transition to the {{Account Category}} account. Enjoy the benefits it brings your way!",
+    "base_answer": "I'm sorry, but I don't see any specific \"Account Category\" option in your request or the context of our conversation. Could you please provide more details about what you're trying to change? Are you referring to changing your account type on this platform, or is there something else you need assistance with regarding your order or payment information? I'd be happy to help if you can clarify what exactly you're looking to do."
+  },
+  {
+    "instruction": "help me find my invoices from {{Person Name}}",
+    "category": "INVOICE",
+    "intent": "check_invoice",
+    "reference": "I understand your need to locate your invoices from {{Salutation}} {{Client Last Name}}. Finding invoices can sometimes be a time-consuming task, but don't worry, I'm here to assist you. To start, could you please provide me with some additional details? For example, if you have any specific date range or invoice numbers, that would greatly narrow down the search. Additionally, if there are any other relevant details you can share, it would be helpful in ensuring an accurate and swift resolution. Once I have this information, I can guide you on the best way to find and access your invoices.",
+    "base_answer": "I'm sorry to hear that you're having trouble finding your invoice. Could you please provide more details about the invoice number or any other identifying information? This will help me assist you better. If you have access to your email or account login credentials, I can also try to retrieve this information directly from our system."
+  },
+  {
+    "instruction": "refunding {{Refund Amount}} dollars",
+    "category": "REFUND",
+    "intent": "get_refund",
+    "reference": "I've ascertained that you are seeking assistance in obtaining a refund of ${{Refund Amount}}. I'm here to help guide you through the process and ensure that you receive the appropriate resolution. To begin, could you please provide me with some additional details? Specifically, could you let me know the reason for the refund request and any relevant documentation or transaction information that you may have? This information will enable me to better understand your situation and provide you with the most accurate guidance moving forward.",
+    "base_answer": "I'm sorry to hear that you're experiencing issues with your order. To proceed with the refund, could you please provide me with your order number? Once I have this information, I'll be able to initiate the refund process for you. Thank you for choosing our store!"
+  },
+  {
+    "instruction": "i expect an rebate of {{Currency Symbol}}{{Refund Amount}}",
+    "category": "REFUND",
+    "intent": "track_refund",
+    "reference": "I understand the importance of receiving your expected rebate of {{Currency Symbol}}{{Refund Amount}}. Your rebate is significant to us, and we want to ensure a seamless experience for you. Let me quickly check the status of your rebate and provide you with an update. While I gather the information, could you please confirm if you have received any communication regarding the rebate? Your assistance will greatly help in expediting the process. Thank you for your patience, and I'll get back to you with the details soon.",
+    "base_answer": "I'm sorry to hear that you're expecting a refund. Could you please provide me with the details so I can assist you better? Specifically, what is the currency symbol and the amount you're referring to?"
+  },
+  {
+    "instruction": "I do not know how I can set up my shipping address",
+    "category": "SHIPPING",
+    "intent": "set_up_shipping_address",
+    "reference": "Thank you for getting in touch to us for assistance with setting up your shipping address. I'm here to guide you through the process.\n\nTo set up your shipping address, please follow these steps:\n\n1. Log in to your account on our website.\n2. Navigate to your account settings or profile.\n3. Look for the option that says \"Shipping Addresses\" or something similar.\n4. Click on that option to add a new shipping address.\n5. Fill out all the necessary fields, including your name, address, phone number, and any other required information.\n6. Once you have entered all the details, click on the \"Save\" or \"Submit\" button to save your new shipping address.\n\nIf you encounter any issues or have any questions while setting up your shipping address, please don't hesitate to let me know. I'm here to help and ensure that you have a smooth experience with us.",
+    "base_answer": "Hello! Setting up your shipping address is usually straightforward once you've logged into your account on the website or app where you made your purchase. Here’s what you typically need to do:\n\n1. **Log In**: First, make sure you're logged in to your account.\n2. **Navigate to Account Settings**: Look for options like \"My Account,\" \"Account Settings,\" or similar terms depending on the platform.\n3. **Shipping Address Section**: Find the section that allows you to manage your shipping addresses. This might be under \"Addresses\" or something similar.\n4. **Add New Shipping Address**: Click on \"Add new shipping address\" or a similar option.\n5. **Enter Your Information**: Fill out all required fields such as name, street address, city, state/province, country, zip/postal code, phone number, etc.\n6. **Save Changes**: Once you’ve entered all necessary information, save your changes.\n\nIf you still have trouble finding these steps, feel free"
+  },
+  {
+    "instruction": "refund status",
+    "category": "REFUND",
+    "intent": "track_refund",
+    "reference": "I've understood, you're eager to know the status of your refund. Rest assured, I'll provide you with the information you need. To assist you better, could you please provide me with your {{Order Number}} or any other relevant details associated with your refund? This will help me quickly track down the status for you. Thank you for your cooperation and patience.",
+    "base_answer": "I'm sorry to hear that you're having trouble with your refund. Could you please provide me with the order number or transaction ID associated with your purchase? This information will be necessary to assist you in tracking the status of your refund request. Once I have this information, I'll do my best to provide updates on its progress. Thank you for reaching out!"
+  },
+  {
+    "instruction": "where can i order somedthing",
+    "category": "ORDER",
+    "intent": "place_order",
+    "reference": "We appreciate your inquiry and showing interest in our products! To place an order for the item you're looking for, I can guide you through the steps. Could you please provide me with more details about the specific item you wish to order? This information will help me direct you to the appropriate platform or channel where you can conveniently make your purchase.",
+    "base_answer": "To assist you better, could you please provide more details? What specific item or items would you like to purchase? Are you looking to place an order through our website, or do you need information on where to buy from other retailers?"
+  },
+  {
+    "instruction": "I want to check my restitution status, I need help",
+    "category": "REFUND",
+    "intent": "track_refund",
+    "reference": "I'll get right on it! I completely understand your need for assistance in checking the status of your restitution. Rest assured, I'm here to help. To provide you with the most accurate information, could you please provide me with the following details: your name, the date the restitution was initiated, and any reference number associated with your claim? With this information, I can quickly check the status of your restitution and provide you with an update. Thank you for your cooperation and patience.",
+    "base_answer": "Sure, I can assist you with that. To check your restitution status, please provide me with your order number or the date of purchase. This information will allow me to look up your specific details and inform you about any restitutions or claims related to your transaction. If you don't have this information readily available, feel free to describe what happened so far, and we'll proceed from there."
+  },
+  {
+    "instruction": "I'd like to change to the {{Account Category}} account i need assistance",
+    "category": "ACCOUNT",
+    "intent": "switch_account",
+    "reference": "Positively! You're making a splendid decision to upgrade to our prestigious {{Account Category}} account. Allow me to guide you through the process seamlessly:\n\n1. **Account Access:** Begin by logging into our platform using your credentials.\n2. **Seeking Preferences:** Once inside, navigate to the '{{Settings}}' or the '{{Profile}}' section.\n3. **Upgrade Prospects:** Within these areas, be on the lookout for an option labeled '{{Upgrade Account}}' or '{{Account Change}}'.\n4. **Choosing {{Account Category}}:** Select the '{{Account Type}}' from the available choices.\n5. **Finalize the Switch:** Follow the on-screen prompts to complete the upgrade process.\n\nShould you encounter any challenges or have additional questions, feel free to reach out to our dedicated support team. We're wholeheartedly committed to ensuring your transition is smooth and enjoyable. Get ready to savor the exclusive perks that come with the {{Account Category}} account!\"",
+    "base_answer": "Hello! I'm here to assist you with changing your account category. Could you please provide me with your current email address or username so we can proceed? Once I have this information, I'll guide you through the process of updating your account settings. Thank you for choosing our service!"
+  },
+  {
+    "instruction": "can I check order {{Order Number}} current status?",
+    "category": "ORDER",
+    "intent": "track_order",
+    "reference": "Your input is valuable! I'm picking up that you would like to check the current status of your order with the number {{Order Number}}. In order to assist you with this, I recommend visiting the '{{Online Order Interaction}}' section on our website. There, you will be able to find the most up-to-date information regarding the status of your order. If you have any other questions or need further assistance, please feel free to let me know. I'm here to help!\"",
+    "base_answer": "Yes, you can check the status of your order by entering the Order Number in our system. Once you provide it, we will be able to inform you about the current status of your purchase. Please make sure to include any specific details or questions you might have regarding the order's progress."
+  },
+  {
+    "instruction": "where can I lodge a customer claim against your business?",
+    "category": "FEEDBACK",
+    "intent": "complaint",
+    "reference": "I'm sorry to hear that you have a customer claim to lodge against our business. We value your feedback and want to address your concerns as promptly as possible. To initiate a customer claim, I recommend reaching out to our customer service team. They will guide you through the process and ensure that your claim is properly documented and investigated. You can contact our customer service team through our website, where you will find the contact information and support options. Rest assured that we take customer claims seriously and are committed to resolving them to your satisfaction.",
+    "base_answer": "To lodge a customer claim against our business, please follow these steps:\n\n1. **Review the Terms and Conditions**: First, check if there's any specific section in our terms of service or privacy policy that outlines how to file a complaint.\n\n2. **Contact Customer Support**: If you find no clear instructions, contact our customer support team directly. You can usually do this through our website, email, or phone number provided on our site.\n\n3. **Provide Details**: When contacting us, provide as much detail as possible about the issue you're experiencing. This includes dates, products involved, and what happened.\n\n4. **Follow Up**: Keep track of all communications with us regarding your claim. It’s important to keep copies of emails and messages sent back and forth.\n\n5. **Consider Escalation**: If the problem persists after speaking with customer support, consider escalating it further by reaching out to our executive team or legal department.\n\nRemember, we strive to resolve issues promptly and fairly. Please be"
+  },
+  {
+    "instruction": "I am trying to receive a restitution of money",
+    "category": "REFUND",
+    "intent": "get_refund",
+    "reference": "I've understood you are seeking restitution for your money. I apologize for any inconvenience caused. Rest assured, I'm here to assist you in the best possible way. To get started, could you please provide me with more details about the situation? This will enable me to better understand your request and guide you towards the appropriate steps for obtaining the restitution you deserve. Thank you for bringing this matter to my attention, and I look forward to helping you resolve it successfully.",
+    "base_answer": "Hello! I'm here to assist you with your request for a refund or restitutions. Could you please provide me with the following information:\n\n1. The order number (if available)\n2. Your name and email address\n3. A brief description of what happened that led to the issue\n4. Any receipts or proof of purchase\n\nOnce I have this information, I can guide you through the process of requesting a refund or restitutions from our platform. Please let me know if you need any further assistance."
+  },
+  {
+    "instruction": "I'm trying to request rebates of my money",
+    "category": "REFUND",
+    "intent": "get_refund",
+    "reference": "I realized you are currently attempting to request rebates for your money. I'm here to assist you in navigating this process and ensuring you receive the reimbursement you are entitled to. To get started, could you please provide me with some additional details about your situation? Knowing more about the specific circumstances will allow me to guide you through the necessary steps to initiate the request successfully. Your satisfaction is my priority, and together, we'll work towards resolving this matter to your utmost satisfaction.",
+    "base_answer": "Hello! I'd be happy to assist you with your rebate requests. Could you please provide me with the following information:\n\n1. The specific product or service that you're requesting a refund/rebate on.\n2. Your order number (if available).\n3. Any other relevant details such as the date of purchase.\n\nOnce I have this information, I can guide you through the process of submitting your request. If you need any further assistance, feel free to ask."
+  },
+  {
+    "instruction": "I have to see how long reimbursements take, I need help",
+    "category": "REFUND",
+    "intent": "check_refund_policy",
+    "reference": "I'll take care of it! I understand that you would like assistance with determining the duration of reimbursements. Typically, the length of time it takes for a refund to be processed depends on several factors, including the payment method used and the vendor's refund policy. In general, refunds can take anywhere from a few days to a few weeks to be reflected in your account.\n\nTo give you a better estimate, I suggest reaching out to our customer support team. They have access to specific information about your account and can provide you with more accurate details regarding the refund process and the expected timeframe for your situation. You can find our customer support contact information on our website or in your account dashboard under the \"Contact Us\" section.\n\nPlease don't hesitate to contact our customer support team for personalized assistance. They are always ready to help and can guide you through the refund process.",
+    "base_answer": "Hello! To assist you better, could you please provide me with your order number or the details of the transaction where you're seeking reimbursement? This information will allow me to guide you through the process more accurately. Once I have this information, I can help you understand what steps are involved in receiving your reimbursement."
+  },
+  {
+    "instruction": "where is order {{Order Number}}",
+    "category": "ORDER",
+    "intent": "track_order",
+    "reference": "Your message means a lot! I'm aligned with the idea that you would like assistance in locating your order with the order number {{Order Number}}. To help you with that, I recommend visiting the \"Order Tracking\" section on our website. You should be able to find all the relevant information about your order's current location and estimated delivery date. If you have any further questions or need additional support, please don't hesitate to let me know. It's my pleasure to assist you in any way I can.",
+    "base_answer": "I'm sorry, but I don't have access to specific order numbers or tracking information unless you provide them directly. If you can give me the Order Number, I'd be happy to assist you in finding where your order is located. Please share the Order Number so we can proceed."
+  },
+  {
+    "instruction": "help to report a registration problem",
+    "category": "ACCOUNT",
+    "intent": "registration_problems",
+    "reference": "Thank you for seeking assistance in reporting a registration problem. We understand that encountering any issues during the registration process can be frustrating. We are here to help you resolve this matter swiftly and efficiently. To better assist you, could you please provide more details about the problem you are facing? This information will enable us to identify the exact issue and provide you with the most suitable solution. Your feedback is highly valuable, and we appreciate your active participation in resolving this matter together.",
+    "base_answer": "I'm sorry to hear that you're experiencing issues with your account registration. Could you please provide me with more details about the problem? Specifically:\n\n1. What was the error message or prompt you received?\n2. Did you follow all of the steps in the registration process correctly?\n3. Are there any specific instructions from the website regarding this issue?\n\nThe more information I have, the better I can assist you in resolving the problem. Thank you for reaching out!"
+  },
+  {
+    "instruction": "switching to standard account",
+    "category": "ACCOUNT",
+    "intent": "switch_account",
+    "reference": "Certainly! I'm thrilled to assist you in switching to our standard account, which offers a solid foundation of features and benefits perfectly suited to your needs:\n\n1. Log into your existing account or create a new one if you haven't already done so.\n2. Navigate to your account settings or profile section.\n3. Look for the option labeled \"Switch Account Type\" or \"Upgrade/Downgrade Account.\"\n4. Select the \"{{Account Type}} Account\" option from the available choices.\n5. Follow the prompts provided to complete the switch.\n\nIf you have any questions or encounter any challenges during the process, please don't hesitate to reach out. I'm here to ensure a smooth transition and help you make the most of your standard account!",
+    "base_answer": "Hello! I'm glad you're considering switching to a Standard Account at our online store. This upgrade typically offers additional features such as faster order processing times, better customer service options, and sometimes even free shipping on certain items.\n\nTo proceed with the switch:\n\n1. Log in to your current account.\n2. Go to the \"Account Settings\" or \"My Account\" section.\n3. Look for an option to change your account type from Free to Standard.\n4. Follow any prompts to complete the transition.\n\nIf you have any questions about this process or need further assistance, feel free to ask!"
+  },
+  {
+    "instruction": "creating new {{Account Type}} account",
+    "category": "ACCOUNT",
+    "intent": "create_account",
+    "reference": "I'm thrilled to assist you in creating a new {{Account Type}} account! It's an excellent choice, and I'm here to guide you through the process. Could you please provide me with your full name, email address, and a preferred username? Once I have this information, I can walk you through each step and ensure that the account is set up smoothly. Remember, your security and privacy are of utmost importance to us, and we'll safeguard every detail you share with us. So, let's get started on this exciting journey together! How are you feeling about creating your new {{Account Type}} account today?",
+    "base_answer": "Hello! To create a new {{Account Type}} account, please follow these steps:\n\n1. Go to the website or app where you want to open your account.\n2. Look for the \"Create Account\" or \"Sign Up\" button on the homepage or in the navigation menu.\n3. Fill out the required information such as name, email address, password, and any other details requested by the platform.\n4. Click the \"Register\" or \"Submit\" button to complete the process.\n\nIf you need further assistance, feel free to ask!"
+  },
+  {
+    "instruction": "can you help me see purchase {{Order Number}} status?",
+    "category": "ORDER",
+    "intent": "track_order",
+    "reference": "Thank you for trusting us! I'm fully aware of you are looking for assistance in checking the status of your purchase with purchase number {{Order Number}}. I'm here to help! To view the current status of your purchase, you can visit the '{{Order Number}}' section on our website. It will provide you with the most up-to-date information about your purchase, including the estimated delivery date, tracking number, and any relevant updates. If you have any further questions or need additional support, please feel free to ask. I'm dedicated to ensuring you have a smooth and satisfying experience!",
+    "base_answer": "Of course! To assist you better, could you please provide me with the Order Number that you're referring to? This will allow me to check its current status in our system."
+  },
+  {
+    "instruction": "wanna order a few of ur article",
+    "category": "ORDER",
+    "intent": "place_order",
+    "reference": "Thank you for your interest in ordering a few of our articles! We appreciate your enthusiasm and are here to assist you every step of the way. To ensure a smooth and delightful experience, could you please provide us with the specific details of the articles you wish to order? Once we have the necessary information, we can guide you further and make the process effortless for you.",
+    "base_answer": "Of course! I'd be happy to assist you with your order. Could you please provide me with the product names or links so I can proceed? Also, let me know how many items you would like to purchase."
+  },
+  {
+    "instruction": "is it possible toi chat with somebody?",
+    "category": "CONTACT",
+    "intent": "contact_human_agent",
+    "reference": "Grateful for your contact! I get the sense that you are wondering if it is possible to chat with somebody. Absolutely! We have dedicated human agents available to assist you through our chat service. Simply click on the chat icon on our website, and one of our representatives will be more than happy to help you with any questions or concerns you may have. We're here to provide you with personalized support and ensure your satisfaction. Don't hesitate to reach out, and let us assist you!",
+    "base_answer": "I'm sorry, but as an AI language model, I don't have the capability to engage in real-time conversations or provide personal interactions like chatting with someone. My purpose is to assist with tasks related to your order, payment, refund, delivery, or account management on our platform. If you need any assistance with those areas, feel free to ask!"
+  },
+  {
+    "instruction": "i have to rewet my fucking user pin i need assistance",
+    "category": "ACCOUNT",
+    "intent": "recover_password",
+    "reference": "I'm sorry to hear that you're having trouble with your user PIN. I'm here to assist you in resolving this issue and regaining access to your account. Let's work together to find a solution. Could you please provide me with some additional information? Specifically, could you let me know the platform or service you're using and any error messages or specific steps you've already tried? This will help me better understand the situation and provide you with the most accurate guidance to recover your user PIN.",
+    "base_answer": "I'm sorry to hear that you're experiencing issues with your user PIN. Can you please provide me with more details about the problem? Specifically, what kind of issue did you encounter (e.g., it won't let me log in, I can't access certain features)? This will help me better understand how we can assist you."
+  }
+]
