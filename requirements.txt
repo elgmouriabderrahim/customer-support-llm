@@ -9,17 +9,18 @@ tqdm
 pytest
 jinja2
 
-# torch
-# peft
-# trl
-# accelerate
-# bitsandbytes
-# evaluate
-# rouge-score
-# sacrebleu
-# bert-score
+
+torch
+peft
+trl
+accelerate
+bitsandbytes
+evaluate
+rouge-score
+sacrebleu
+bert-score
 
 
-# vllm
-# streamlit
-# openai
+vllm
+streamlit
+openai
