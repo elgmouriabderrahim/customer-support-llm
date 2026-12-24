@@ -6,8 +6,35 @@ services:
     ports:
       - "${STREAMLIT_PORT:-8501}:8501"
     environment:
-      MODEL_PATH: /models/final_model
-      MAX_INPUT_TOKENS: "${MAX_INPUT_TOKENS:-4096}"
+      VLLM_API_URL: "${VLLM_API_URL:-http://vllm:8000/v1}"
+      VLLM_API_KEY: "${VLLM_API_KEY:-support-bot-key}"
+      VLLM_MODEL_NAME: "${VLLM_MODEL_NAME:-customer-support}"
+    depends_on:
+      - vllm
+    restart: unless-stopped
+
+  vllm:
+    image: vllm/vllm-openai-cpu:latest
+    ports:
+      - "8000:8000"
+    shm_size: "1gb"
+    environment:
+      VLLM_CPU_KVCACHE_SPACE: "${VLLM_CPU_KVCACHE_SPACE:-2}"
     volumes:
       - "${FINAL_MODEL_PATH:-../outputs/final_model_merged}:/models/final_model:ro"
+    command:
+      - --model
+      - /models/final_model
+      - --served-model-name
+      - customer-support
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8000"
+      - --api-key
+      - "${VLLM_API_KEY:-support-bot-key}"
+      - --dtype
+      - float32
+      - --max-model-len
+      - "2048"
     restart: unless-stopped
