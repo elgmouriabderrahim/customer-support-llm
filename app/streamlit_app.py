@@ -229,19 +229,38 @@ html, body, .stApp, [data-testid="stAppViewContainer"] {{
                  "Helvetica Neue", Arial, sans-serif;
 }}
 
-/* Hide Streamlit chrome while keeping sidebar toggle clickable */
-#MainMenu, footer, [data-testid="stToolbar"],
-[data-testid="stDeployButton"], [data-testid="stDecoration"] {{
+/* Hide Streamlit chrome without hiding the sidebar toggle inside stToolbar */
+#MainMenu, footer, [data-testid="stDeployButton"],
+[data-testid="stDecoration"] {{
     display: none !important;
 }}
-[data-testid="stHeader"] {{
+[data-testid="stHeader"], [data-testid="stToolbar"] {{
     background: transparent !important;
     pointer-events: none !important;
 }}
 [data-testid="stHeader"] button,
+[data-testid="stToolbar"] button,
+[data-testid="stExpandSidebarButton"],
 [data-testid="stSidebarCollapsedControl"],
 [data-testid="collapsedControl"] {{
     pointer-events: auto !important;
+}}
+[data-testid="stExpandSidebarButton"],
+[data-testid="stSidebarCollapsedControl"],
+[data-testid="collapsedControl"] {{
+    display: inline-flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    background-color: #FFFFFF !important;
+    border: 1px solid var(--line) !important;
+    border-radius: 8px !important;
+    color: var(--ink) !important;
+}}
+[data-testid="stExpandSidebarButton"] svg,
+[data-testid="stSidebarCollapsedControl"] svg,
+[data-testid="collapsedControl"] svg,
+[data-testid="stSidebarCollapseButton"] svg {{
+    color: var(--ink) !important;
 }}
 
 .block-container {{
@@ -383,44 +402,63 @@ html, body, .stApp, [data-testid="stAppViewContainer"] {{
     30% {{ transform: translateY(-4px); opacity: 1; }}
 }}
 
-/* Quick replies */
-.stButton > button {{
-    border: 1px solid var(--accent);
-    color: var(--accent);
-    background: #FFFFFF;
-    border-radius: 999px;
-    font-size: 0.85rem;
-    font-weight: 500;
-    padding: 0.3rem 0.9rem;
-    min-height: 0;
-    transition: background 0.12s;
-}}
-.stButton > button:hover {{
-    background: var(--accent-light);
-    border-color: var(--accent-dark);
-    color: var(--accent-dark);
-}}
-.stButton > button:focus:not(:active) {{
-    border-color: var(--accent);
-    color: var(--accent);
-}}
-
-/* Options popover button white background */
-[data-testid="stPopover"] > button,
+/* Options popover trigger (neutral button) */
 [data-testid="stPopover"] button,
-[data-testid="stPopover"] [data-testid="stBaseButton-secondary"],
-[data-testid="stPopoverButton"] > button,
 [data-testid="stPopoverButton"] button {{
     background-color: #FFFFFF !important;
-    color: #1F2937 !important;
+    color: var(--ink) !important;
     border: 1px solid #D1D5DB !important;
+    border-radius: 999px !important;
 }}
-[data-testid="stPopover"] > button:hover,
-[data-testid="stPopover"] button:hover,
-[data-testid="stPopover"] [data-testid="stBaseButton-secondary"]:hover {{
+[data-testid="stPopover"] button *,
+[data-testid="stPopoverButton"] button * {{
+    color: inherit !important;
+}}
+[data-testid="stPopover"] button:hover:not(:disabled),
+[data-testid="stPopoverButton"] button:hover:not(:disabled) {{
     background-color: #F3F4F6 !important;
-    color: #1456D9 !important;
-    border-color: #1456D9 !important;
+    color: var(--accent-dark) !important;
+    border-color: var(--accent) !important;
+}}
+
+/* Quick replies and other app buttons */
+:is(.stButton, .stDownloadButton, [data-testid="stButton"],
+    [data-testid="stDownloadButton"]) > button {{
+    background-color: #FFFFFF !important;
+    color: var(--accent) !important;
+    border: 1px solid var(--accent) !important;
+    border-radius: 999px !important;
+    font-size: 0.85rem !important;
+    font-weight: 500 !important;
+    padding: 0.3rem 0.9rem !important;
+    min-height: 2.2rem !important;
+    transition: background 0.12s;
+}}
+:is(.stButton, .stDownloadButton, [data-testid="stButton"],
+    [data-testid="stDownloadButton"]) > button * {{
+    color: inherit !important;
+}}
+:is(.stButton, .stDownloadButton, [data-testid="stButton"],
+    [data-testid="stDownloadButton"]) > button:hover:not(:disabled) {{
+    background-color: var(--accent-light) !important;
+    border-color: var(--accent-dark) !important;
+    color: var(--accent-dark) !important;
+}}
+:is(.stButton, .stDownloadButton, [data-testid="stButton"],
+    [data-testid="stDownloadButton"]) > button:focus:not(:active) {{
+    border-color: var(--accent) !important;
+    color: var(--accent) !important;
+}}
+:is(.stButton, .stDownloadButton, [data-testid="stButton"],
+    [data-testid="stDownloadButton"]) > button:disabled {{
+    background-color: #F9FAFB !important;
+    border-color: var(--line) !important;
+    color: var(--muted) !important;
+    opacity: 1 !important;
+}}
+:is(.stButton, .stDownloadButton, [data-testid="stButton"],
+    [data-testid="stDownloadButton"]) > button:disabled * {{
+    color: inherit !important;
 }}
 
 /* Chat input */
@@ -434,19 +472,23 @@ html, body, .stApp, [data-testid="stAppViewContainer"] {{
     box-shadow: 0 0 0 3px rgba(20, 86, 217, 0.12);
 }}
 [data-testid="stChatInput"] textarea {{
-    font-size: 0.95rem;
-    color: #FFFFFF !important;
+    font-size: 0.95rem !important;
+    color: var(--ink) !important;
 }}
 [data-testid="stChatInput"] textarea::placeholder {{
-    color: #FFFFFF !important;
+    color: var(--faint) !important;
 }}
 [data-testid="stChatInputSubmitButton"] {{
-    background: var(--accent);
-    color: #FFFFFF;
-    border-radius: 8px;
+    background-color: var(--accent) !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    border-radius: 8px !important;
 }}
 [data-testid="stChatInputSubmitButton"]:hover {{
-    background: var(--accent-dark);
+    background-color: var(--accent-dark) !important;
+}}
+[data-testid="stChatInputSubmitButton"] * {{
+    color: #FFFFFF !important;
 }}
 </style>
 """
