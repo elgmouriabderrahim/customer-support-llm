@@ -1,12 +1,3 @@
-"""ShopEase customer-support chat — single-file Streamlit application.
-
-Run:
-    streamlit run streamlit_app.py
-
-Optional environment variables:
-    MODEL_PATH, MAX_INPUT_TOKENS, MODEL_DTYPE, NUM_THREADS
-"""
-
 from __future__ import annotations
 
 import html
@@ -14,33 +5,38 @@ import json
 import os
 import re
 import time
-from dataclasses import dataclass
 from datetime import datetime
-from pathlib import Path
 from typing import Callable
 
-# Keep Streamlit usage statistics disabled without .streamlit/config.toml.
-os.environ.setdefault("STREAMLIT_BROWSER_GATHER_USAGE_STATS", "false")
-
 import streamlit as st
-import torch
-from transformers import AutoModelForCausalLM, AutoTokenizer
+from openai import OpenAI
 
 
 # =============================================================================
 # 1. CONFIGURATION
 # =============================================================================
 
+os.environ.setdefault("STREAMLIT_BROWSER_GATHER_USAGE_STATS", "false")
+
 COMPANY_NAME = "ShopEase"
+
 ACCENT = "#1456D9"
 ACCENT_DARK = "#0F43A8"
 ACCENT_LIGHT = "#EEF3FF"
 
-# These are internal generation settings, not customer-facing controls.
 TEMPERATURE = 0.3
 TOP_P = 0.9
 MAX_NEW_TOKENS = 192
+
+# Number of previous messages sent to the model.
+# Six messages = approximately three user/assistant exchanges.
 CONTEXT_MESSAGES = 6
+
+VLLM_API_URL = "http://vllm:8000/v1"
+VLLM_API_KEY = "support-bot-key"
+VLLM_MODEL_NAME = "customer-support"
+
+VLLM_TIMEOUT = float(os.getenv("VLLM_TIMEOUT", "600"))
 
 GREETING = (
     f"Hello, and welcome to {COMPANY_NAME} support. I'm the virtual assistant. "
@@ -48,7 +44,6 @@ GREETING = (
     "How can I help you today?"
 )
 
-# Keep this exactly aligned with the system prompt used during fine-tuning.
 SYSTEM_PROMPT = (
     "You are a helpful and polite customer support assistant for an online store. "
     "You help customers with orders, payments, refunds, deliveries and account management. "
@@ -63,162 +58,62 @@ QUICK_REPLIES = [
 ]
 
 
-def _find_default_model_path() -> Path:
-    """Look for outputs/final_model_merged next to this file or its parent."""
-    here = Path(__file__).resolve().parent
-    for base in (here, here.parent):
-        candidate = base / "outputs" / "final_model_merged"
-        if candidate.exists():
-            return candidate
-    return here.parent / "outputs" / "final_model_merged"
+# =============================================================================
+# 2. VLLM CLIENT
+# =============================================================================
+
+@st.cache_resource
+def get_vllm_client():
+    return OpenAI(
+        base_url=VLLM_API_URL,
+        api_key=VLLM_API_KEY,
+        timeout=VLLM_TIMEOUT,
+    )
 
 
-def _int_env(name: str, default: int, minimum: int = 0) -> int:
-    raw = os.getenv(name, str(default))
+def check_vllm_connection():
+    """Check whether the vLLM server is reachable and serving a model."""
     try:
-        value = int(raw)
-    except ValueError as exc:
-        raise ValueError(f"{name} must be an integer, got {raw!r}.") from exc
-    if value < minimum:
-        raise ValueError(f"{name} must be >= {minimum}, got {value}.")
-    return value
+        client = get_vllm_client()
+        models = client.models.list()
 
+        available_models = [model.id for model in models.data]
 
-MODEL_PATH = Path(
-    os.getenv("MODEL_PATH", str(_find_default_model_path()))
-).expanduser()
-MAX_INPUT_TOKENS = _int_env("MAX_INPUT_TOKENS", 4096, minimum=1)
-MODEL_DTYPE = os.getenv("MODEL_DTYPE", "float32").lower()
-NUM_THREADS = _int_env("NUM_THREADS", 0, minimum=0)
+        if VLLM_MODEL_NAME not in available_models:
+            raise RuntimeError(
+                f"Model '{VLLM_MODEL_NAME}' is not available. "
+                f"Available models: {available_models}"
+            )
 
-if MODEL_DTYPE not in {"float32", "bfloat16"}:
-    raise ValueError("MODEL_DTYPE must be 'float32' or 'bfloat16'.")
+        return True, None
 
-
-# =============================================================================
-# 2. MODEL LOADING AND COMPLETE-ANSWER GENERATION
-# =============================================================================
-
-@dataclass
-class LoadedModel:
-    tokenizer: object
-    model: object
-    path: Path
-    n_params: int
-    load_seconds: float
-    device: str
-    dtype: str
-
-
-@st.cache_resource(
-    show_spinner="Starting the assistant (first start only, this can take a minute)..."
-)
-def load_model(model_path: str, dtype_name: str) -> LoadedModel:
-    path = Path(model_path)
-    if not (path / "config.json").is_file():
-        raise FileNotFoundError(
-            f"Model config not found at {path}. Set MODEL_PATH to a local "
-            "merged-model directory containing config.json and the model weights."
-        )
-
-    if NUM_THREADS > 0:
-        torch.set_num_threads(NUM_THREADS)
-
-    start = time.perf_counter()
-    dtype = torch.bfloat16 if dtype_name == "bfloat16" else torch.float32
-
-    tokenizer = AutoTokenizer.from_pretrained(path, local_files_only=True)
-    model = AutoModelForCausalLM.from_pretrained(
-        path,
-        dtype=dtype,
-        low_cpu_mem_usage=True,
-        local_files_only=True,
-    )
-    model.to("cpu")
-    model.eval()
-
-    return LoadedModel(
-        tokenizer=tokenizer,
-        model=model,
-        path=path,
-        n_params=sum(parameter.numel() for parameter in model.parameters()),
-        load_seconds=time.perf_counter() - start,
-        device="CPU",
-        dtype=dtype_name,
-    )
-
-
-def render_prompt(loaded: LoadedModel, conversation: list[dict]) -> str:
-    # Preserve the tokenizer's chat template used by the fine-tuned model.
-    return loaded.tokenizer.apply_chat_template(
-        conversation,
-        tokenize=False,
-        add_generation_prompt=True,
-    )
-
-
-def count_conversation_tokens(
-    loaded: LoadedModel, conversation: list[dict]
-) -> int:
-    prompt_text = render_prompt(loaded, conversation)
-    return len(
-        loaded.tokenizer(
-            prompt_text,
-            add_special_tokens=False,
-        )["input_ids"]
-    )
-
-
-def count_tokens(loaded: LoadedModel, text: str) -> int:
-    return len(
-        loaded.tokenizer(text, add_special_tokens=False)["input_ids"]
-    )
+    except Exception as exc:
+        return False, str(exc)
 
 
 def generate_reply(
-    loaded: LoadedModel,
     conversation: list[dict],
     max_new_tokens: int = MAX_NEW_TOKENS,
     temperature: float = TEMPERATURE,
 ) -> str:
-    """Generate the full answer, then return it once generation has finished."""
-    tokenizer = loaded.tokenizer
-    prompt_text = render_prompt(loaded, conversation)
-    inputs = tokenizer(
-        prompt_text,
-        return_tensors="pt",
-        add_special_tokens=False,
+    """Generate an answer through the vLLM OpenAI-compatible API."""
+
+    client = get_vllm_client()
+
+    response = client.chat.completions.create(
+        model=VLLM_MODEL_NAME,
+        messages=conversation,
+        max_tokens=max_new_tokens,
+        temperature=temperature,
+        top_p=TOP_P,
     )
-    input_length = inputs["input_ids"].shape[1]
 
-    generation_kwargs = {
-        **inputs,
-        "max_new_tokens": max_new_tokens,
-        "do_sample": temperature > 0,
-        "pad_token_id": (
-            tokenizer.pad_token_id
-            if tokenizer.pad_token_id is not None
-            else tokenizer.eos_token_id
-        ),
-    }
+    answer = response.choices[0].message.content
 
-    if temperature > 0:
-        generation_kwargs.update(
-            temperature=temperature,
-            top_p=TOP_P,
-        )
+    if not answer:
+        raise RuntimeError("The vLLM server returned an empty response.")
 
-    with torch.inference_mode():
-        output = loaded.model.generate(**generation_kwargs)
-
-    # Decode only newly generated tokens, not the prompt.
-    generated_tokens = output[0][input_length:]
-    answer = tokenizer.decode(
-        generated_tokens,
-        skip_special_tokens=True,
-    ).strip()
-
-    return answer
+    return answer.strip()
 
 
 # =============================================================================
@@ -226,46 +121,54 @@ def generate_reply(
 # =============================================================================
 
 def clean_messages(messages: list[dict]) -> list[dict]:
-    """Drop UI-only metadata; keep only role and content for the model."""
-    return [
-        {"role": message["role"], "content": message["content"]}
-        for message in messages
-    ]
+    """Keep only the fields accepted by the chat-completions API."""
+
+    cleaned = []
+
+    for message in messages:
+        role = message.get("role")
+        content = message.get("content")
+
+        if role not in {"user", "assistant"}:
+            continue
+
+        if not isinstance(content, str) or not content.strip():
+            continue
+
+        cleaned.append({
+            "role": role,
+            "content": content,
+        })
+
+    return cleaned
 
 
 def build_conversation(
     system_prompt: str,
     messages: list[dict],
-    max_messages: int,
+    max_messages: int = CONTEXT_MESSAGES,
 ) -> list[dict]:
-    """Build system prompt plus recent chat history, starting with a user turn."""
-    history = clean_messages(messages)[-max_messages:]
+    """
+    Build the model conversation.
 
+    Always include the latest user message.
+    Keep previous user/assistant messages in their original order.
+    Never start the history with an assistant message.
+    """
+
+    history = clean_messages(messages)
+
+    # Keep the latest messages, including the new user message.
+    history = history[-max_messages:]
+
+    # Remove incomplete leading assistant messages.
     while history and history[0]["role"] != "user":
         history.pop(0)
 
-    return [{"role": "system", "content": system_prompt}] + history
-
-
-def trim_to_budget(
-    conversation: list[dict],
-    count: Callable[[list[dict]], int],
-    budget: int,
-) -> list[dict]:
-    """Drop oldest complete turns until the prompt fits the token budget."""
-    trimmed = list(conversation)
-
-    while len(trimmed) > 2 and count(trimmed) > budget:
-        del trimmed[1]
-        while len(trimmed) > 2 and trimmed[1]["role"] != "user":
-            del trimmed[1]
-
-    if count(trimmed) > budget:
-        raise ValueError(
-            f"Your message is too long (limit: {budget} tokens). Please shorten it."
-        )
-
-    return trimmed
+    return [
+        {"role": "system", "content": system_prompt},
+        *history,
+    ]
 
 
 def export_json(messages: list[dict]) -> str:
@@ -287,13 +190,17 @@ def export_markdown(messages: list[dict]) -> str:
     ]
 
     for message in messages:
-        speaker = "Customer" if message["role"] == "user" else "Assistant"
-        lines.extend(
-            [
-                f"**{speaker}** ({message.get('time', '')}): {message['content']}",
-                "",
-            ]
+        speaker = (
+            "Customer"
+            if message["role"] == "user"
+            else "Assistant"
         )
+
+        lines.extend([
+            f"**{speaker}** ({message.get('time', '')}): "
+            f"{message['content']}",
+            "",
+        ])
 
     return "\n".join(lines)
 
@@ -617,8 +524,10 @@ def queue_prompt(text: str) -> None:
     st.session_state.pending_prompt = text
 
 
-def clear_conversation() -> None:
+def clear_conversation():
     st.session_state.messages = []
+    st.session_state.last_error = None
+    st.session_state.pending_prompt = None
 
 
 def render_topbar(messages: list[dict]) -> None:
@@ -665,17 +574,29 @@ def render_topbar(messages: list[dict]) -> None:
 def render_sidebar(messages: list[dict]) -> None:
     with st.sidebar:
         st.subheader("Chat History")
-        user_turns = [m for m in messages if m["role"] == "user"]
+
+        user_turns = [
+            message
+            for message in messages
+            if message["role"] == "user"
+        ]
+
         if not user_turns:
             st.caption("No messages yet.")
         else:
-            for item in user_turns:
-                st.write(f"• {item['content']}")
+            for index, item in enumerate(user_turns, start=1):
+                text = item["content"].strip().replace("\n", " ")
+
+                if len(text) > 65:
+                    text = text[:62] + "..."
+
+                st.write(f"{index}. {text}")
 
 
 # =============================================================================
 # 6. MAIN PAGE
 # =============================================================================
+
 
 st.set_page_config(
     page_title=f"{COMPANY_NAME} Support",
@@ -683,17 +604,54 @@ st.set_page_config(
     layout="centered",
     initial_sidebar_state="expanded",
 )
+
 st.markdown(CSS, unsafe_allow_html=True)
 
-try:
-    loaded = load_model(str(MODEL_PATH), MODEL_DTYPE)
-except Exception as exc:
-    st.error(f"**The assistant could not be started.**\n\n{exc}")
-    st.info(f"Looking for the model in: `{MODEL_PATH}`")
+
+# =============================================================================
+# SESSION STATE
+# =============================================================================
+
+if "messages" not in st.session_state:
+    st.session_state.messages = []
+
+if "last_error" not in st.session_state:
+    st.session_state.last_error = None
+
+if "pending_prompt" not in st.session_state:
+    st.session_state.pending_prompt = None
+
+
+messages = st.session_state.messages
+
+
+# =============================================================================
+# VLLM CONNECTION
+# =============================================================================
+
+# Check the connection once per Streamlit session.
+if "vllm_checked" not in st.session_state:
+    with st.spinner("Connecting to the assistant..."):
+        connected, connection_error = check_vllm_connection()
+
+    st.session_state.vllm_checked = connected
+    st.session_state.vllm_error = connection_error
+
+
+if not st.session_state.vllm_checked:
+    st.error("The assistant could not connect to the vLLM server.")
+    st.caption(st.session_state.vllm_error or "Unknown connection error.")
+
+    if st.button("Retry connection"):
+        st.session_state.vllm_checked = False
+        st.rerun()
+
     st.stop()
 
-st.session_state.setdefault("messages", [])
-messages: list[dict] = st.session_state.messages
+
+# =============================================================================
+# RENDER UI
+# =============================================================================
 
 render_sidebar(messages)
 render_topbar(messages)
@@ -702,7 +660,11 @@ st.markdown(
     '<div class="notice">Automated assistant. Answers may not always be accurate.</div>',
     unsafe_allow_html=True,
 )
-st.markdown('<div class="day">Today</div>', unsafe_allow_html=True)
+
+st.markdown(
+    '<div class="day">Today</div>',
+    unsafe_allow_html=True,
+)
 
 render_message("assistant", GREETING)
 
@@ -713,20 +675,39 @@ for message in messages:
         message.get("time", ""),
     )
 
+
+# =============================================================================
+# ERRORS
+# =============================================================================
+
 last_error = st.session_state.pop("last_error", None)
+
 if last_error:
     st.error(last_error)
 
+
+# =============================================================================
+# USER INPUT
+# =============================================================================
+
 pending = st.session_state.pop("pending_prompt", None)
 typed = st.chat_input("Type your message...")
+
 prompt = typed or pending
+
+
+# =============================================================================
+# QUICK REPLIES
+# =============================================================================
 
 if not messages and not prompt:
     st.markdown(
         '<div class="quick-label">Quick replies</div>',
         unsafe_allow_html=True,
     )
+
     columns = st.columns(len(QUICK_REPLIES))
+
     for index, (label, message_text) in enumerate(QUICK_REPLIES):
         columns[index].button(
             label,
@@ -736,65 +717,84 @@ if not messages and not prompt:
             use_container_width=True,
         )
 
-if prompt:
-    messages.append(
-        {
-            "role": "user",
-            "content": prompt,
-            "time": now_label(),
-        }
-    )
-    render_message("user", prompt, messages[-1]["time"])
 
-    # The customer sees a waiting indicator while the model works.
-    # The generated answer is rendered only after generation is complete.
+# =============================================================================
+# GENERATE RESPONSE
+# =============================================================================
+
+if prompt:
+
+    # Add the new user message to the persistent session history.
+    user_message = {
+        "role": "user",
+        "content": prompt,
+        "time": now_label(),
+    }
+
+    st.session_state.messages.append(user_message)
+
+    render_message(
+        "user",
+        prompt,
+        user_message["time"],
+    )
+
     placeholder = st.empty()
-    placeholder.markdown(typing_html(), unsafe_allow_html=True)
+    placeholder.markdown(
+        typing_html(),
+        unsafe_allow_html=True,
+    )
 
     try:
+        # Build the conversation with previous messages.
         conversation = build_conversation(
             SYSTEM_PROMPT,
-            messages,
+            st.session_state.messages,
             CONTEXT_MESSAGES,
         )
-        conversation = trim_to_budget(
-            conversation,
-            lambda current: count_conversation_tokens(loaded, current),
-            MAX_INPUT_TOKENS,
-        )
 
+        # Call vLLM.
         start = time.perf_counter()
+
         answer = generate_reply(
-            loaded,
             conversation,
             max_new_tokens=MAX_NEW_TOKENS,
             temperature=TEMPERATURE,
         )
+
         elapsed = time.perf_counter() - start
 
         if not answer:
-            raise RuntimeError("The assistant returned an empty response.")
+            raise RuntimeError(
+                "The assistant returned an empty response."
+            )
 
-        meta = {
-            "seconds": elapsed,
-            "tokens_per_second": count_tokens(loaded, answer) / max(elapsed, 1e-6),
-        }
+        # Save the assistant response in session history.
+        st.session_state.messages.append({
+            "role": "assistant",
+            "content": answer,
+            "time": now_label(),
+            "meta": {
+                "seconds": elapsed,
+            },
+        })
 
-        messages.append(
-            {
-                "role": "assistant",
-                "content": answer,
-                "time": now_label(),
-                "meta": meta,
-            }
-        )
         placeholder.empty()
 
     except Exception as exc:
         placeholder.empty()
+
+        # Remove the user message if generation failed.
+        if (
+            st.session_state.messages
+            and st.session_state.messages[-1]["role"] == "user"
+            and st.session_state.messages[-1]["content"] == prompt
+        ):
+            st.session_state.messages.pop()
+
         st.session_state.last_error = (
-            f"Sorry, I could not answer “{prompt[:60]}”. {exc}"
+            f"Sorry, I could not answer "
+            f"“{prompt[:60]}”. {exc}"
         )
-        messages.pop()
 
     st.rerun()
