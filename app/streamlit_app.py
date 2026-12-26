@@ -32,9 +32,9 @@ MAX_NEW_TOKENS = 192
 # Six messages = approximately three user/assistant exchanges.
 CONTEXT_MESSAGES = 6
 
-VLLM_API_URL = "http://vllm:8000/v1"
+VLLM_API_URL = "http://vllm:8005/v1"
 VLLM_API_KEY = "support-bot-key"
-VLLM_MODEL_NAME = "customer-support"
+VLLM_MODEL_NAME = "customer-support-chatbot"
 
 VLLM_TIMEOUT = float(os.getenv("VLLM_TIMEOUT", "600"))
 
