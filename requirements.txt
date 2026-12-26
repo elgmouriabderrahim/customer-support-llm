@@ -21,6 +21,5 @@ sacrebleu
 bert-score
 
 
-vllm
 streamlit
 openai
